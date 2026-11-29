@@ -71,7 +71,7 @@ Reformulação completa da experiência PULSO RADIO × LØSI, preservando a iden
 
 ## Atualização desta etapa — página inicial e agenda Brasil
 - [x] Ordem da home: faixa de artistas → Além do Amanhecer → arquivo de festivais / Grandes Sessions.
-- [x] Agenda nacional com 28 eventos e filtros por Santa Catarina, Sul, Sudeste, Nordeste e festivais.
+- [x] Agenda nacional com 33 eventos e filtros por Santa Catarina, Sul, Sudeste, Nordeste e festivais.
 - [x] Greenvalley e Surreal Park em Camboriú destacados como prioridade da curadoria.
 - [x] Inclusão de eventos de SC, SP, MG, BA, RS e PA, com datas e links de referência.
 - [x] Busca por evento, artista e cidade; salvar eventos e adicionar ao Google Agenda.
