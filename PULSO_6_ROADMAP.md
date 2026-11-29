@@ -1,0 +1,58 @@
+# PULSO 6.0 — Plano de execução
+
+## Direção
+Reformulação completa da experiência PULSO RADIO × LØSI, preservando a identidade preta e verde-lima e mantendo compatibilidade com os dados, contas e recursos existentes.
+
+## Princípios de entrega
+- Não apagar nem recriar usuários, posts, sets, arquivos, playlists ou histórico.
+- Não alterar políticas RLS, autenticação, permissões ou storage sem revisão específica e testes.
+- Trabalhar em branch isolada; integrar à produção somente após validação funcional e visual.
+- Atualizar módulos em etapas pequenas, com cache-busting e verificação de regressões.
+- Manter compatibilidade com desktop, iOS, Android e PWA.
+
+## Fases
+
+### Fase 1 — Fundação e auditoria
+- [x] Criar branch isolada `pulso-6.0-redesign`.
+- [x] Mapear arquivos, módulos, navegação e dependências front-end.
+- [x] Inspecionar tabelas, RLS e alertas de segurança/performance do Supabase.
+- [x] Criar camada visual não destrutiva PULSO 6.0.
+- [x] Corrigir canonical e URLs de compartilhamento para o domínio Cloudflare Pages.
+- [ ] Validar visualmente a prévia desktop e mobile.
+- [ ] Revisar alertas de segurança do Supabase sem alterar permissões por suposição.
+
+### Fase 2 — Sistema visual e navegação
+- [x] Tokens de cor, superfície, bordas, sombras, tipografia e raio.
+- [x] Refinamento inicial de header, botões, cards, seções, player e painéis.
+- [ ] Harmonizar menus desktop/mobile e estados ativos.
+- [ ] Revisar hierarquia e ordem das seções da página inicial.
+- [ ] Padronizar estados vazios, loading, erro e sucesso.
+
+### Fase 3 — Experiência musical
+- [ ] Player universal: fila, retomada, troca de fonte e exclusividade de reprodução.
+- [ ] Biblioteca: salvos, playlists, histórico e progresso sincronizado.
+- [ ] Cápsula Sonora: artistas consolidados, sets individuais, períodos e retrospectiva.
+- [ ] Discover: recomendações explicáveis e playlists automáticas.
+
+### Fase 4 — Conteúdo e comunidade
+- [ ] Festivais, arquivo de sets, DJs e perfis.
+- [ ] LØSI Originals e uploads.
+- [ ] Reels, Moments, publicações e interações.
+- [ ] Agenda eletrônica e eventos salvos.
+
+### Fase 5 — Administração, qualidade e lançamento
+- [ ] Central de saúde: erros de player, links, uploads, catálogo e sincronização.
+- [ ] Auditoria de segurança e performance; revisar RLS, funções SECURITY DEFINER e índices.
+- [ ] Testes funcionais, responsivos, acessibilidade e regressão.
+- [ ] Revisão final e integração na branch principal.
+- [ ] Confirmar deploy Cloudflare e testar a versão publicada.
+
+## Auditoria inicial — itens para revisão
+- Supabase Security Advisor sinalizou funções SECURITY DEFINER executáveis por usuários não autenticados ou autenticados, proteção contra senhas vazadas desativada e tabelas com RLS sem políticas. Cada caso precisa ser entendido pelo fluxo real antes de qualquer mudança.
+- Performance Advisor sinalizou chaves estrangeiras sem índice, chamadas auth em políticas RLS e políticas permissivas duplicadas.
+- Não remover índices apenas por aparecerem como não utilizados; validar carga e consultas primeiro.
+
+## Primeira entrega técnica
+- `pulso6.css`: camada visual premium não destrutiva.
+- `index.html`: carrega a camada visual, usa o domínio Cloudflare Pages como canonical e corrige metadados sociais.
+- Branch: `pulso-6.0-redesign`.
