@@ -41,3 +41,13 @@
 #pulsoAgenda .pa-card button,#pulsoAgenda .pa-card a{border-radius:999px}
 #pulsoAgenda .pa-date{color:#d9ff91}
 @media(max-width:600px){#pulsoInsightsDialog.pulso-insights-dialog{inset:2vh 2vw;width:96%;max-height:96vh}#pulsoAgenda.pulso-agenda{padding:17px;border-radius:18px}}
+
+/* Mobile navigation: tactile, high-contrast and safe-area aware */
+@media(max-width:920px){
+ #mobileNav{padding:12px 16px calc(18px + env(safe-area-inset-bottom));gap:5px;background:rgba(8,13,9,.98)!important;border-top:1px solid rgba(201,244,119,.18);border-bottom:1px solid rgba(201,244,119,.18);box-shadow:0 24px 50px rgba(0,0,0,.48);backdrop-filter:blur(24px)}
+ #mobileNav>a,#mobileNav>button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:11px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#dce6d7;font:600 13px 'DM Sans',Arial,sans-serif;text-align:left;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
+ #mobileNav>a:hover,#mobileNav>button:hover,#mobileNav>a.active{background:rgba(201,244,119,.09);border-color:rgba(201,244,119,.18);color:#d9ff91}
+ #mobileNav .pulso-gadget-menu{color:#c9f477}
+ #menuToggle{width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(201,244,119,.25);border-radius:12px;background:rgba(201,244,119,.07)}
+ #menuToggle span{width:17px;height:2px;border-radius:99px;background:#d9ff91}
+}
