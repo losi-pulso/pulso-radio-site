@@ -159,6 +159,32 @@
    for(const r of rows){const name=r[key];if(!name)continue;const a=m.get(name)||{name,seconds:0,cover:r.cover||'',times:0};a.seconds+=Number(r.seconds)||0;a.times++;m.set(name,a);}
    return [...m.values()].sort((a,b)=>b.seconds-a.seconds);
  };
+
+ const artistKey=name=>norm(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
+ function collectArtists(rows){
+   const map=new Map();
+   for(const row of rows){
+     if(!row.artist)continue;
+     const key=artistKey(row.artist),item=map.get(key)||{name:norm(row.artist),seconds:0,sets:new Map()};
+     item.seconds+=Number(row.seconds)||0;
+     const setKey=String(row.id||'')+'|'+String(row.title||'').toLowerCase();
+     const set=item.sets.get(setKey)||{id:String(row.id||''),title:norm(row.title)||norm(row.artist),seconds:0};
+     set.seconds+=Number(row.seconds)||0;item.sets.set(setKey,set);map.set(key,item);
+   }
+   return [...map.values()].map(a=>({...a,sets:[...a.sets.values()].sort((x,y)=>y.seconds-x.seconds)})).sort((a,b)=>b.seconds-a.seconds);
+ }
+ let expandedArtist='';
+ function renderArtistSets(artists){
+   const list=$('pulsoCapsuleArtists');if(!list)return;
+   let host=$('pulsoCapsuleArtistSets');
+   if(!host){host=document.createElement('div');host.id='pulsoCapsuleArtistSets';list.insertAdjacentElement('afterend',host);}
+   const artist=artists.find(a=>artistKey(a.name)===expandedArtist);
+   if(!artist){host.hidden=true;host.innerHTML='';return;}
+   host.hidden=false;
+   host.innerHTML='<div class="capsule-artist-detail-head"><strong>'+escape(artist.name)+'</strong><span>'+artist.sets.length+' set(s) · '+dur(artist.seconds)+'</span></div>'+
+     (artist.sets.length?artist.sets.map((set,i)=>'<div class="capsule-artist-set"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(set.title)+'<small>'+dur(set.seconds)+' ouvidos</small></span>'+(set.id?'<button type="button" class="capsule-play-set" data-capsule-play="'+escape(set.id)+'">OUVIR</button>':'')+'</div>').join(''):'<p class="capsule-empty">Nenhum set associado a este artista neste período.</p>');
+   if(!$('pulsoCapsuleArtistSetStyles')){const style=document.createElement('style');style.id='pulsoCapsuleArtistSetStyles';style.textContent='#pulsoCapsuleArtists .capsule-artist-link{width:100%;text-align:left;cursor:pointer;background:transparent;color:inherit;border:0;font:inherit}#pulsoCapsuleArtists .capsule-artist-link[aria-expanded=true]{background:rgba(190,240,120,.09)}.capsule-artist-link .capsule-list-name small,.capsule-artist-set .capsule-list-name small{display:block;color:#9eae99;font-size:10px;margin-top:4px}.capsule-artist-detail-head{display:flex;justify-content:space-between;gap:10px;padding:12px;margin-top:8px;background:#182219;border:1px solid #40533a;border-radius:8px;color:#d5f59d;font-size:12px}.capsule-artist-detail-head span{color:#aab9a3}.capsule-artist-set{display:flex;align-items:center;gap:9px;padding:10px;border-bottom:1px solid #303a30}.capsule-artist-set .capsule-list-name{flex:1;min-width:0}.capsule-play-set{border:1px solid #718b53;background:#1d291b;color:#d5f59d;border-radius:5px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}';document.head.appendChild(style);}
+ }
  const minutes=seconds=>Math.floor((Number(seconds)||0)/60);
  const dur=secs=>{
    const n=Math.floor(secs);
@@ -170,7 +196,7 @@
  function draw(){
    const root=$('pulsoCapsule');if(!root)return;
    const rows=rangeRows(),total=rows.reduce((a,b)=>a+Number(b.seconds||0),0);
-   const artists=collect(rows,'artist').slice(0,5),sets=collect(rows,'title').slice(0,5);
+   const artistGroups=collectArtists(rows),artists=artistGroups.slice(0,5),sets=collect(rows,'title').slice(0,5);
    const trackMap=new Map();
    for(const t of rangeTracks()){const key=(t.artist+'|'+t.title).toLowerCase(),v=trackMap.get(key)||{artist:t.artist,title:t.title,count:0,confirmed:false,manual:false};v.count+=Number(t.count)||1;v.confirmed||=t.source==='identified';v.manual||=t.source==='manual';trackMap.set(key,v);}
    const tracks=[...trackMap.values()].sort((a,b)=>b.count-a.count).slice(0,5);
@@ -179,7 +205,7 @@
    $('pulsoCapsuleSetsCount').textContent=String(rows.length?new Set(rows.map(r=>r.id)).size:0);
    document.querySelectorAll('[data-capsule-period]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.capsulePeriod===period)));
    const empty=what=>'<div class="capsule-empty">'+what+'</div>';
-   $('pulsoCapsuleArtists').innerHTML=artists.length?artists.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'</span><span class="capsule-duration">'+dur(a.seconds)+'</span></div>').join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');
+   $('pulsoCapsuleArtists').innerHTML=artists.length?artists.map((a,i)=>'<button type="button" class="capsule-list-item capsule-artist-link" data-capsule-artist="'+escape(artistKey(a.name))+'" aria-expanded="'+(expandedArtist===artistKey(a.name))+'"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'<small>'+a.sets.length+' set(s) vinculados · ver sets ↗</small></span><span class="capsule-duration">'+dur(a.seconds)+'</span></button>').join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');\n   renderArtistSets(artistGroups);
    $('pulsoCapsuleSets').innerHTML=sets.length?sets.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'</span><span class="capsule-duration">'+dur(a.seconds)+'</span></div>').join(''):empty('Os sets mais reproduzidos aparecerão aqui.');
    $('pulsoCapsuleTracks').innerHTML=tracks.length?tracks.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.title)+'<small>'+escape(a.artist)+' · '+(a.confirmed?'Identificada':'Registrada manualmente')+'</small></span><span class="capsule-duration">'+a.count+'×</span></div>').join(''):empty('Ainda não há faixas identificadas. O nome do DJ set não é considerado uma música.');
    const scope=$('pulsoCapsuleStatus');
@@ -215,6 +241,12 @@
    const match=event?.detail;
    if(match?.title&&match?.artist)recordTrack({title:match.title,artist:match.artist,source:'identified'});
  }
+ document.addEventListener('click',event=>{
+   const artistButton=event.target.closest('[data-capsule-artist]');
+   if(artistButton){const key=artistButton.dataset.capsuleArtist;expandedArtist=expandedArtist===key?'':key;draw();return;}
+   const playButton=event.target.closest('[data-capsule-play]');
+   if(playButton){const id=playButton.dataset.capsulePlay;if(window.PULSO_APP?.playById)window.PULSO_APP.playById(id);else{const card=document.querySelector('[data-id="'+CSS.escape(id)+'"] [data-action="play"]');card?.click();}return;}
+ });
  document.addEventListener('DOMContentLoaded',()=>{
    load();draw();initCloud();
    document.querySelectorAll('[data-capsule-period]').forEach(button=>button.addEventListener('click',()=>{period=button.dataset.capsulePeriod;draw()}));
