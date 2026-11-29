@@ -18,7 +18,8 @@ Reformulação completa da experiência PULSO RADIO × LØSI, preservando a iden
 - [x] Inspecionar tabelas, RLS e alertas de segurança/performance do Supabase.
 - [x] Criar camada visual não destrutiva PULSO 6.0.
 - [x] Corrigir canonical e URLs de compartilhamento para o domínio Cloudflare Pages.
-- [x] Gerar prévia isolada no Cloudflare Pages (`https://pulso-6-0-redesign.pulso-radio-site.pages.dev`).\n- [ ] Validar visualmente a prévia desktop e mobile em navegador real.
+- [x] Gerar prévia isolada no Cloudflare Pages (`https://pulso-6-0-redesign.pulso-radio-site.pages.dev`).
+- [ ] Validar visualmente a prévia desktop e mobile em navegador real.
 - [ ] Revisar alertas de segurança do Supabase sem alterar permissões por suposição.
 
 ### Fase 2 — Sistema visual e navegação
@@ -66,3 +67,14 @@ Reformulação completa da experiência PULSO RADIO × LØSI, preservando a iden
 - `pulso6.css`: camada visual premium não destrutiva.
 - `index.html`: carrega a camada visual, usa o domínio Cloudflare Pages como canonical e corrige metadados sociais.
 - Branch: `pulso-6.0-redesign`.
+
+
+## Atualização desta etapa — página inicial e agenda Brasil
+- [x] Ordem da home: faixa de artistas → Além do Amanhecer → arquivo de festivais / Grandes Sessions.
+- [x] Agenda nacional com 28 eventos e filtros por Santa Catarina, Sul, Sudeste, Nordeste e festivais.
+- [x] Greenvalley e Surreal Park em Camboriú destacados como prioridade da curadoria.
+- [x] Inclusão de eventos de SC, SP, MG, BA, RS e PA, com datas e links de referência.
+- [x] Busca por evento, artista e cidade; salvar eventos e adicionar ao Google Agenda.
+- [x] Atualização da identidade da Cápsula Sonora para o domínio oficial PULSO.
+- [x] Validação sintática de JavaScript e balanceamento dos CSS desta etapa.
+- [ ] Teste visual final em navegador real e validação de links/fluxos em desktop e celular.
