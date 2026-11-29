@@ -5,6 +5,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const ORDER=[
  '.hero',
+ '#pulso5',
  '#explorar',
  '.pulso-artist-ribbon',
  '#desert',
@@ -13,7 +14,6 @@ const ORDER=[
  '#pulsoCapsule',
  '#losiOriginals',
  '#pulsoCommunitySets',
- '#pulso5',
  '#pulsoAgenda',
  '.p52-reels-banner',
  '#pulsoMoments',
