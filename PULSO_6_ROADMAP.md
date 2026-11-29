@@ -18,7 +18,7 @@ Reformulação completa da experiência PULSO RADIO × LØSI, preservando a iden
 - [x] Inspecionar tabelas, RLS e alertas de segurança/performance do Supabase.
 - [x] Criar camada visual não destrutiva PULSO 6.0.
 - [x] Corrigir canonical e URLs de compartilhamento para o domínio Cloudflare Pages.
-- [ ] Validar visualmente a prévia desktop e mobile (aguardando preview de deploy).
+- [x] Gerar prévia isolada no Cloudflare Pages (`https://pulso-6-0-redesign.pulso-radio-site.pages.dev`).\n- [ ] Validar visualmente a prévia desktop e mobile em navegador real.
 - [ ] Revisar alertas de segurança do Supabase sem alterar permissões por suposição.
 
 ### Fase 2 — Sistema visual e navegação
