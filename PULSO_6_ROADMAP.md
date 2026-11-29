@@ -18,13 +18,13 @@ Reformulação completa da experiência PULSO RADIO × LØSI, preservando a iden
 - [x] Inspecionar tabelas, RLS e alertas de segurança/performance do Supabase.
 - [x] Criar camada visual não destrutiva PULSO 6.0.
 - [x] Corrigir canonical e URLs de compartilhamento para o domínio Cloudflare Pages.
-- [ ] Validar visualmente a prévia desktop e mobile.
+- [ ] Validar visualmente a prévia desktop e mobile (aguardando preview de deploy).
 - [ ] Revisar alertas de segurança do Supabase sem alterar permissões por suposição.
 
 ### Fase 2 — Sistema visual e navegação
 - [x] Tokens de cor, superfície, bordas, sombras, tipografia e raio.
 - [x] Refinamento inicial de header, botões, cards, seções, player e painéis.
-- [ ] Harmonizar menus desktop/mobile e estados ativos.
+- [x] Reorganizar a home: hero, experiência personalizada, descoberta e atalhos rápidos.\n- [x] Adicionar navegação por acesso rápido para Discover, festivais, Cápsula e LØSI Originals.\n- [x] Aplicar acabamento premium ao painel administrativo e à Agenda.\n- [x] Harmonizar estados ativos da navegação por seção.\n- [ ] Harmonizar menus desktop/mobile e estados ativos.
 - [ ] Revisar hierarquia e ordem das seções da página inicial.
 - [ ] Padronizar estados vazios, loading, erro e sucesso.
 
@@ -52,7 +52,7 @@ Reformulação completa da experiência PULSO RADIO × LØSI, preservando a iden
 - Performance Advisor sinalizou chaves estrangeiras sem índice, chamadas auth em políticas RLS e políticas permissivas duplicadas.
 - Não remover índices apenas por aparecerem como não utilizados; validar carga e consultas primeiro.
 
-## Primeira entrega técnica
+## Entregas técnicas atuais\n- `pulso6.css`: sistema visual global premium.\n- `pulso6-home.css`: atalhos rápidos, home e polimento do painel de saúde e agenda.\n- `pulso6.js`: organização da home e acompanhamento da navegação por seção.\n- `index.html`: carregamento dos módulos 6.0 e metadados do domínio oficial.\n\n## Primeira entrega técnica
 - `pulso6.css`: camada visual premium não destrutiva.
 - `index.html`: carrega a camada visual, usa o domínio Cloudflare Pages como canonical e corrige metadados sociais.
 - Branch: `pulso-6.0-redesign`.
