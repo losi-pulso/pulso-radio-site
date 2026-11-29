@@ -161,14 +161,33 @@
  };
 
  const artistKey=name=>norm(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
+ const catalogKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
+ function canonicalArtist(row){
+   const catalog=Array.isArray(window.PULSO54?.sets)?window.PULSO54.sets:[];
+   const id=String(row?.id||'');
+   // Primeiro usa o ID estável do set (inclui IDs db-... do catálogo Supabase).
+   let match=catalog.find(set=>String(set.id||'')===id||String(set.video_id||set.videoId||'')===id);
+   // Para registros antigos cujo ID mudou, usa o título exato do set como segunda referência.
+   if(!match){
+     const titleKey=catalogKey(row?.title);
+     if(titleKey)match=catalog.find(set=>catalogKey(set.title)===titleKey);
+   }
+   // Corrige registros legados em que o campo artist recebeu o próprio título do vídeo.
+   if(!match){
+     const artistKeyFromRow=catalogKey(row?.artist);
+     if(artistKeyFromRow)match=catalog.find(set=>catalogKey(set.title)===artistKeyFromRow);
+   }
+   return norm(match?.artist)||norm(row?.artist);
+ }
  function collectArtists(rows){
    const map=new Map();
    for(const row of rows){
-     if(!row.artist)continue;
-     const key=artistKey(row.artist),item=map.get(key)||{name:norm(row.artist),seconds:0,sets:new Map()};
+     const artist=canonicalArtist(row);
+     if(!artist)continue;
+     const key=artistKey(artist),item=map.get(key)||{name:artist,seconds:0,sets:new Map()};
      item.seconds+=Number(row.seconds)||0;
      const setKey=String(row.id||'')+'|'+String(row.title||'').toLowerCase();
-     const set=item.sets.get(setKey)||{id:String(row.id||''),title:norm(row.title)||norm(row.artist),seconds:0};
+     const set=item.sets.get(setKey)||{id:String(row.id||''),title:norm(row.title)||artist,seconds:0};
      set.seconds+=Number(row.seconds)||0;item.sets.set(setKey,set);map.set(key,item);
    }
    return [...map.values()].map(a=>({...a,sets:[...a.sets.values()].sort((x,y)=>y.seconds-x.seconds)})).sort((a,b)=>b.seconds-a.seconds);
@@ -205,7 +224,8 @@
    $('pulsoCapsuleSetsCount').textContent=String(rows.length?new Set(rows.map(r=>r.id)).size:0);
    document.querySelectorAll('[data-capsule-period]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.capsulePeriod===period)));
    const empty=what=>'<div class="capsule-empty">'+what+'</div>';
-   $('pulsoCapsuleArtists').innerHTML=artists.length?artists.map((a,i)=>'<button type="button" class="capsule-list-item capsule-artist-link" data-capsule-artist="'+escape(artistKey(a.name))+'" aria-expanded="'+(expandedArtist===artistKey(a.name))+'"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'<small>'+a.sets.length+' set(s) vinculados · ver sets ↗</small></span><span class="capsule-duration">'+dur(a.seconds)+'</span></button>').join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');\n   renderArtistSets(artistGroups);
+   $('pulsoCapsuleArtists').innerHTML=artists.length?artists.map((a,i)=>'<button type="button" class="capsule-list-item capsule-artist-link" data-capsule-artist="'+escape(artistKey(a.name))+'" aria-expanded="'+(expandedArtist===artistKey(a.name))+'"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'<small>'+a.sets.length+' set(s) vinculados · ver sets ↗</small></span><span class="capsule-duration">'+dur(a.seconds)+'</span></button>').join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');
+   renderArtistSets(artistGroups);
    $('pulsoCapsuleSets').innerHTML=sets.length?sets.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'</span><span class="capsule-duration">'+dur(a.seconds)+'</span></div>').join(''):empty('Os sets mais reproduzidos aparecerão aqui.');
    $('pulsoCapsuleTracks').innerHTML=tracks.length?tracks.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.title)+'<small>'+escape(a.artist)+' · '+(a.confirmed?'Identificada':'Registrada manualmente')+'</small></span><span class="capsule-duration">'+a.count+'×</span></div>').join(''):empty('Ainda não há faixas identificadas. O nome do DJ set não é considerado uma música.');
    const scope=$('pulsoCapsuleStatus');
