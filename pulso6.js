@@ -4,17 +4,17 @@
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const ORDER=[
- '.hero',
- '#pulso5',
- '#explorar',
  '.pulso-artist-ribbon',
  '#desert',
- '#p54SignatureSection',
  '#p54Catalog',
+ '#pulsoAgenda',
+ '#p54SignatureSection',
+ '#pulso5',
+ '#explorar',
+ '#p54Djs',
  '#pulsoCapsule',
  '#losiOriginals',
  '#pulsoCommunitySets',
- '#pulsoAgenda',
  '.p52-reels-banner',
  '#pulsoMoments',
  '#p51Streaming',
@@ -28,19 +28,19 @@ const SHORTCUTS=[
  {id:'pulsoCapsule',eyebrow:'SUA FREQUÊNCIA',title:'Cápsula Sonora',copy:'Seu histórico e seus artistas favoritos.',mark:'03'},
  {id:'losiOriginals',eyebrow:'EXCLUSIVO',title:'LØSI Originals',copy:'Produções autorais e novas ideias.',mark:'04'}
 ];
-function buildQuickAccess(main,hero){
+function buildQuickAccess(main,anchor){
  if($('#p6QuickAccess'))return;
  const section=document.createElement('section');
  section.id='p6QuickAccess';section.className='p6-quick-access container';
  section.setAttribute('aria-label','Acesso rápido às áreas do PULSO');
  section.innerHTML='<div class="p6-quick-head"><div><span>YOUR FREQUENCY / PULSO 6.0</span><h2>ENTRE NA SUA <em>FREQUÊNCIA.</em></h2></div><p>Uma plataforma. Todas as suas descobertas.</p></div><div class="p6-quick-grid">'+SHORTCUTS.map(x=>'<a class="p6-quick-card" href="#'+x.id+'"><span class="p6-quick-mark">'+x.mark+'</span><span class="p6-quick-eyebrow">'+x.eyebrow+'</span><strong>'+x.title+'</strong><small>'+x.copy+'</small><span class="p6-quick-arrow" aria-hidden="true">↗</span></a>').join('')+'</div>';
- hero.insertAdjacentElement('afterend',section);
+ anchor.insertAdjacentElement('afterend',section);
 }
 function arrange(){
  const main=$('#inicio');if(!main)return;
  const nodes=ORDER.map(s=>$(s,main)).filter(n=>n&&n.parentElement===main);
  if(nodes.length){const marker=nodes[0];for(const n of nodes)main.appendChild(n);main.insertBefore(nodes[0],main.firstElementChild);let cursor=nodes[0];for(let i=1;i<nodes.length;i++){cursor.insertAdjacentElement('afterend',nodes[i]);cursor=nodes[i];}}
- const hero=$('.hero',main);if(hero)buildQuickAccess(main,hero);
+ const anchor=$('#p54Catalog',main)||$('#desert',main);if(anchor)buildQuickAccess(main,anchor);
 }
 function navTracking(){
  const targets=$$('.main-nav a[href^="#"],.mobile-nav a[href^="#"]');
