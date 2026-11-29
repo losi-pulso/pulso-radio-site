@@ -29,3 +29,10 @@
 .pa-card-body .pa-actions{margin-top:auto}
 @media(max-width:900px){.pa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pa-grid{grid-template-columns:1fr;gap:13px}.pa-cover{height:215px}.pa-cover-caption strong{font-size:22px}.pa-card-body{padding:14px 15px 16px}}
+
+/* Flyers oficiais em formato vertical: preservar a arte inteira */
+.pa-cover-poster{height:280px;background:radial-gradient(ellipse at center,#182018 0%,#050705 75%);display:flex;align-items:center;justify-content:center}
+.pa-cover-poster img{width:100%;height:100%;object-fit:contain;object-position:center;filter:none}
+.pa-cover-poster .pa-cover-shade{background:linear-gradient(180deg,rgba(0,0,0,.16),transparent 30%,rgba(0,0,0,.55))}
+.pa-cover-poster .pa-cover-caption{bottom:13px}
+@media(max-width:600px){.pa-cover-poster{height:340px}}
