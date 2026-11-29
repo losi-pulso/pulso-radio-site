@@ -24,8 +24,8 @@ Reformulação completa da experiência PULSO RADIO × LØSI, preservando a iden
 ### Fase 2 — Sistema visual e navegação
 - [x] Tokens de cor, superfície, bordas, sombras, tipografia e raio.
 - [x] Refinamento inicial de header, botões, cards, seções, player e painéis.
-- [x] Reorganizar a home: hero, experiência personalizada, descoberta e atalhos rápidos.\n- [x] Adicionar navegação por acesso rápido para Discover, festivais, Cápsula e LØSI Originals.\n- [x] Aplicar acabamento premium ao painel administrativo e à Agenda.\n- [x] Harmonizar estados ativos da navegação por seção.\n- [ ] Harmonizar menus desktop/mobile e estados ativos.
-- [ ] Revisar hierarquia e ordem das seções da página inicial.
+- [x] Reorganizar a home: hero, experiência personalizada, descoberta e atalhos rápidos.\n- [x] Adicionar navegação por acesso rápido para Discover, festivais, Cápsula e LØSI Originals.\n- [x] Aplicar acabamento premium ao painel administrativo e à Agenda.\n- [x] Harmonizar estados ativos da navegação por seção.\n- [x] Harmonizar menus desktop/mobile e estados ativos.
+- [x] Revisar hierarquia e ordem das seções da página inicial.
 - [ ] Padronizar estados vazios, loading, erro e sucesso.
 
 ### Fase 3 — Experiência musical
