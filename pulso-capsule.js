@@ -265,7 +265,13 @@
    const artistButton=event.target.closest('[data-capsule-artist]');
    if(artistButton){const key=artistButton.dataset.capsuleArtist;expandedArtist=expandedArtist===key?'':key;draw();return;}
    const playButton=event.target.closest('[data-capsule-play]');
-   if(playButton){const id=playButton.dataset.capsulePlay;if(window.PULSO_APP?.playById)window.PULSO_APP.playById(id);else{const card=document.querySelector('[data-id="'+CSS.escape(id)+'"] [data-action="play"]');card?.click();}return;}
+   if(playButton){
+     const id=playButton.dataset.capsulePlay;
+     const catalogSet=(window.PULSO54?.sets||[]).find(set=>String(set.id)===String(id));
+     if(catalogSet?.url&&window.PULSO_VIDEO?.open?.(catalogSet))return;
+     if(window.PULSO_APP?.playById){window.PULSO_APP.playById(id);return;}
+     const card=document.querySelector('[data-id="'+CSS.escape(id)+'"] [data-action="play"]');card?.click();return;
+   }
  });
  document.addEventListener('DOMContentLoaded',()=>{
    load();draw();initCloud();
@@ -277,7 +283,8 @@
      if(recordTrack({title,artist})){form.reset();$('pulsoCapsuleFormStatus').textContent='Faixa adicionada ao histórico como registro manual.';}
    });
    document.addEventListener('pulso:track-identified',onIdentification);
+   document.addEventListener('pulso:festival-catalog-updated',()=>draw());
    window.addEventListener('storage',event=>{if(event.key===KEY){load();draw();}});
  });
- window.PULSO_CAPSULE={observeYouTube:observed,onYouTubeState:ytState,detachYouTube,observeNative,recordTrack,getSnapshot:()=>({...(draw()||{artists:[],sets:[],tracks:[],total:0}),period,label:dateLabel(period)}),sync:()=>syncCloud(true)};
+ window.PULSO_CAPSULE={observeYouTube:observed,onYouTubeState:ytState,detachYouTube,observeNative,recordTrack,refresh:draw,getSnapshot:()=>({...(draw()||{artists:[],sets:[],tracks:[],total:0}),period,label:dateLabel(period)}),sync:()=>syncCloud(true)};
 })();
