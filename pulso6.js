@@ -14,6 +14,7 @@ const ORDER=[
  '#losiOriginals',
  '#pulsoCommunitySets',
  '#pulso5',
+ '#pulsoAgenda',
  '.p52-reels-banner',
  '#pulsoMoments',
  '#p51Streaming',
