@@ -6,6 +6,7 @@
  const photoCache=new Map();
  const normalizeArtist=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  function artistPhoto(name){const photos=window.PULSO_ARTIST_PHOTOS||{},n=normalizeArtist(name);const key=Object.keys(photos).find(k=>n.includes(normalizeArtist(k))||normalizeArtist(k).includes(n));if(!key)return null;const url=photos[key];if(!photoCache.has(url)){const img=new Image();img.crossOrigin='anonymous';img.decoding='async';img.src=url;photoCache.set(url,img);}return photoCache.get(url);}
+ Object.keys(window.PULSO_ARTIST_PHOTOS||{}).slice(0,36).forEach(name=>artistPhoto(name));
  let previewUrl=null,previewFile=null;
  let isBusy=false;
  const getData=()=>window.PULSO_CAPSULE?.getSnapshot?.();
