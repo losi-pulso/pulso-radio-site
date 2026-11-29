@@ -202,7 +202,26 @@
    host.hidden=false;
    host.innerHTML='<div class="capsule-artist-detail-head"><strong>'+escape(artist.name)+'</strong><span>'+artist.sets.length+' set(s) · '+dur(artist.seconds)+'</span></div>'+
      (artist.sets.length?artist.sets.map((set,i)=>'<div class="capsule-artist-set"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(set.title)+'<small>'+dur(set.seconds)+' ouvidos</small></span>'+(set.id?'<button type="button" class="capsule-play-set" data-capsule-play="'+escape(set.id)+'">OUVIR</button>':'')+'</div>').join(''):'<p class="capsule-empty">Nenhum set associado a este artista neste período.</p>');
-   if(!$('pulsoCapsuleArtistSetStyles')){const style=document.createElement('style');style.id='pulsoCapsuleArtistSetStyles';style.textContent='#pulsoCapsuleArtists .capsule-artist-link{width:100%;text-align:left;cursor:pointer;background:transparent;color:inherit;border:0;font:inherit}#pulsoCapsuleArtists .capsule-artist-link[aria-expanded=true]{background:rgba(190,240,120,.09)}.capsule-artist-link .capsule-list-name small,.capsule-artist-set .capsule-list-name small{display:block;color:#9eae99;font-size:10px;margin-top:4px}.capsule-artist-detail-head{display:flex;justify-content:space-between;gap:10px;padding:12px;margin-top:8px;background:#182219;border:1px solid #40533a;border-radius:8px;color:#d5f59d;font-size:12px}.capsule-artist-detail-head span{color:#aab9a3}.capsule-artist-set{display:flex;align-items:center;gap:9px;padding:10px;border-bottom:1px solid #303a30}.capsule-artist-set .capsule-list-name{flex:1;min-width:0}.capsule-play-set{border:1px solid #718b53;background:#1d291b;color:#d5f59d;border-radius:5px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}';document.head.appendChild(style);}
+   if(!$('pulsoCapsuleArtistSetStyles')){const style=document.createElement('style');style.id='pulsoCapsuleArtistSetStyles';style.textContent=`
+#pulsoCapsuleArtists .capsule-artist-link{position:relative;width:100%;text-align:left;cursor:pointer;color:#eff8ed;border:1px solid #ffffff10;border-radius:13px;padding:12px 11px;background:linear-gradient(110deg,#ffffff08,#ffffff02);font:inherit;transition:transform .18s,border-color .18s,background .18s;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:11px}
+#pulsoCapsuleArtists .capsule-artist-link:hover{transform:translateY(-1px);border-color:#c7ed8360;background:linear-gradient(110deg,#c7ed8315,#ffffff03)}
+#pulsoCapsuleArtists .capsule-artist-link[aria-expanded=true]{border-color:#c7ed83a0;background:linear-gradient(110deg,#c7ed831b,#ffffff05);box-shadow:inset 3px 0 #c7ed83,0 8px 22px #0003}
+#pulsoCapsuleArtists .capsule-artist-link .capsule-number{display:grid;place-items:center;width:27px;height:27px;border:1px solid #c7ed8330;border-radius:9px;background:#c7ed8312;color:#d5f59d;font-size:13px}
+#pulsoCapsuleArtists .capsule-artist-link .capsule-list-name{font-size:12px;font-weight:800;line-height:1.35}
+#pulsoCapsuleArtists .capsule-artist-link .capsule-list-name small,.capsule-artist-set .capsule-list-name small{display:block;color:#9eae99;font-size:10px;font-weight:500;margin-top:5px}
+#pulsoCapsuleArtists .capsule-artist-link .capsule-duration{padding:5px 8px;border-radius:999px;background:#c7ed8312;color:#d5f59d;font-size:10px}
+.capsule-artist-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 15px;margin:12px 0 5px;background:radial-gradient(ellipse at 90% 0%,#c7ed8318,transparent 55%),linear-gradient(135deg,#1a271b,#111812);border:1px solid #c7ed8340;border-radius:13px;color:#e8f6df;font-size:12px}
+.capsule-artist-detail-head strong{font:800 14px/1.3 'Space Grotesk',sans-serif}
+.capsule-artist-detail-head span{color:#c7ed83;font-size:10px;font-weight:700;white-space:nowrap}
+.capsule-artist-set{display:flex;align-items:center;gap:11px;padding:11px 10px;border-bottom:1px solid #ffffff0c;transition:background .18s}
+.capsule-artist-set:hover{background:#ffffff06}
+.capsule-artist-set .capsule-number{display:grid;place-items:center;min-width:25px;height:25px;border-radius:8px;background:#ffffff09;color:#a9ba9f;font-size:11px}
+.capsule-artist-set .capsule-list-name{flex:1;min-width:0;font-size:11px;line-height:1.4;font-weight:700}
+.capsule-play-set{border:1px solid #c7ed8360;background:linear-gradient(135deg,#c7ed83,#a9d76b);color:#172113;border-radius:999px;padding:7px 13px;font-size:9px;letter-spacing:.07em;font-weight:900;cursor:pointer;transition:filter .18s,transform .18s}
+.capsule-play-set:hover{filter:brightness(1.1);transform:translateY(-1px)}
+#pulsoCapsuleArtistSets[hidden]{display:none}
+@media(max-width:680px){#pulsoCapsuleArtists .capsule-artist-link{padding:11px 9px;grid-template-columns:27px minmax(0,1fr) auto;gap:8px}.capsule-artist-detail-head{align-items:flex-start;flex-direction:column;gap:5px}.capsule-artist-set{gap:8px;padding:10px 6px}.capsule-play-set{padding:7px 10px}}
+` ;document.head.appendChild(style);}
  }
  const minutes=seconds=>Math.floor((Number(seconds)||0)/60);
  const dur=secs=>{
