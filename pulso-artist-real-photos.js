@@ -44,6 +44,7 @@ const photos={
 'whomadewho':'https://images.squarespace-cdn.com/content/v1/62025a14fc895a544588a7f3/e498791f-3a78-4232-a341-c064e4c95aba/WhoMadeWho-by-Kristoffer-Juhl-2.jpg?format=2500w',
 'w w':'https://viberate-upload.ams3.cdn.digitaloceanspaces.com/prod/entity/artist/wandw.jpg'
 };
+window.PULSO_ARTIST_PHOTOS=photos;
 const normalize=s=>String(s||'').replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function update(){
  const track=document.getElementById('pulsoArtistRibbonTrack');
