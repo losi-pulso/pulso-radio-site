@@ -96,12 +96,12 @@
      t(ctx,sub,x+57,rowY+28,'500 19px Arial,sans-serif','#9bb59c',maxWidth-58);
    });
  }
- function artistRows(ctx,items,x,y,maxWidth,kind,limit=5){
+ function artistRows(ctx,items,x,y,maxWidth,kind,limit=5,startRank=1){
    const rowH=kind==='story'?64:72;
    if(!items.length){t(ctx,'Comece a ouvir para gerar seu ranking.',x,y+32,'500 22px Arial,sans-serif','#91a995',maxWidth);return;}
    items.slice(0,limit).forEach((item,i)=>{
      const rowY=y+i*rowH;
-     t(ctx,String(i+1).padStart(2,'0'),x,rowY,'900 24px Arial,sans-serif','#b7ffa5');
+     t(ctx,String(i+startRank).padStart(2,'0'),x,rowY,'900 24px Arial,sans-serif','#b7ffa5');
      t(ctx,item.name||'',x+57,rowY,'700 23px Arial,sans-serif','#f6fff1',maxWidth-62);
      t(ctx,time(item.seconds),x+57,rowY+27,'500 18px Arial,sans-serif','#9bb59c',maxWidth-62);
      if(i<Math.min(items.length,limit)-1){ctx.strokeStyle='rgba(199,255,125,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+57,rowY+39);ctx.lineTo(x+maxWidth-8,rowY+39);ctx.stroke();}
@@ -141,7 +141,7 @@
      t(ctx,'FAIXAS',556,1170,'900 26px Arial,sans-serif','#c7ff97');
      ctx.strokeStyle='rgba(170,233,171,.20)';ctx.lineWidth=2;
      ctx.beginPath();ctx.moveTo(537,1140);ctx.lineTo(537,1510);ctx.stroke();
-     artistRows(ctx,(snapshot.artists||[]).slice(1),88,1230,425,kind,4);
+     artistRows(ctx,(snapshot.artists||[]).slice(1),88,1230,425,kind,4,2);
      rows(ctx,snapshot.tracks,556,1230,405,kind,5);
      ctx.beginPath();ctx.moveTo(85,1550);ctx.lineTo(992,1550);ctx.stroke();
      t(ctx,'SETS QUE MARCARAM SUA SESSÃO',87,1605,'900 25px Arial,sans-serif','#c7ff97');
