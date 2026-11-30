@@ -160,34 +160,47 @@
    return [...m.values()].sort((a,b)=>b.seconds-a.seconds);
  };
 
- const artistKey=name=>norm(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
- const catalogKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
- const photoLookupPending=new Set();
+ const artistKey=name=>norm(name).replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
+ const catalogKey=name=>String(name||'').replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
+ const photoLookupPending=new Set(),photoFallbackTried=new Set();
  function applyArtistPhoto(name,url){
    const key=artistKey(name);
    const button=[...document.querySelectorAll('#pulsoCapsuleArtists [data-capsule-artist]')].find(el=>el.dataset.capsuleArtist===key);
    const avatar=button?.querySelector('.capsule-avatar');
-   if(!avatar||avatar.querySelector('img'))return;
-   const img=document.createElement('img');img.src=url;img.alt='Foto de '+name;img.loading='lazy';img.decoding='async';
-   img.onerror=()=>{img.remove()};
+   if(!avatar||!url)return;
+   const current=avatar.querySelector('img');
+   if(current?.dataset.photoUrl===url)return;
+   const img=document.createElement('img');img.src=url;img.alt='Foto de '+name;img.loading='lazy';img.decoding='async';img.dataset.photoUrl=url;
+   img.onerror=()=>{img.remove();requestArtistPhoto(name,true);};
    avatar.replaceChildren(img);
  }
- function requestArtistPhoto(name){
+ async function requestArtistPhoto(name,force=false){
    const clean=norm(name),key=catalogKey(clean),photos=window.PULSO_ARTIST_PHOTOS||(window.PULSO_ARTIST_PHOTOS={});
-   if(!clean||key.length<3||photoLookupPending.has(key)||Object.keys(photos).some(k=>key===catalogKey(k)||key.includes(catalogKey(k))))return;
-   photoLookupPending.add(key);
-   const cachedKey='pulso_artist_photo_cache_v1';
-   try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');if(cached[key]){photos[clean.toLowerCase()]=cached[key];photoLookupPending.delete(key);applyArtistPhoto(clean,cached[key]);return;}}catch{}
-   const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:clean+' DJ electronic music',gsrlimit:'1',prop:'pageimages',piprop:'thumbnail',pithumbsize:'640',format:'json',origin:'*'});
-   fetch('https://en.wikipedia.org/w/api.php?'+params.toString(),{headers:{Accept:'application/json'}})
-    .then(r=>{if(!r.ok)throw new Error('photo lookup');return r.json();})
-    .then(data=>{
-      const page=Object.values(data?.query?.pages||{})[0],url=page?.thumbnail?.source;
-      if(!url||!/^https:\/\/upload\.wikimedia\.org\//i.test(url))return;
-      photos[clean.toLowerCase()]=url;
-      try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');cached[key]=url;sessionStorage.setItem(cachedKey,JSON.stringify(cached));}catch{}
-      draw();
-    }).catch(()=>{}).finally(()=>photoLookupPending.delete(key));
+   if(!clean||key.length<3||photoLookupPending.has(key)||(!force&&Object.keys(photos).some(k=>key===catalogKey(k)||key.includes(catalogKey(k)))))return;
+   if(photoFallbackTried.has(key))return;
+   photoLookupPending.add(key);photoFallbackTried.add(key);
+   const cachedKey='pulso_artist_photo_cache_v2';
+   try{
+     const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');
+     if(cached[key]){photos[clean.toLowerCase()]=cached[key];applyArtistPhoto(clean,cached[key]);return;}
+   }catch{}
+   try{
+     const params=new URLSearchParams({action:'query',list:'search',srsearch:'"'+clean+'" DJ',srlimit:'6',format:'json',origin:'*'});
+     const response=await fetch('https://en.wikipedia.org/w/api.php?'+params.toString(),{headers:{Accept:'application/json'}});
+     if(!response.ok)throw new Error('Wikipedia search unavailable');
+     const result=await response.json(),matches=(result?.query?.search||[]);
+     const title=matches.find(item=>catalogKey(item.title).includes(key)||key.includes(catalogKey(item.title)))?.title||matches[0]?.title;
+     if(!title)return;
+     const pageParams=new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'640',titles:title,format:'json',origin:'*'});
+     const pageResponse=await fetch('https://en.wikipedia.org/w/api.php?'+pageParams.toString(),{headers:{Accept:'application/json'}});
+     if(!pageResponse.ok)throw new Error('Wikipedia image unavailable');
+     const pageData=await pageResponse.json(),page=Object.values(pageData?.query?.pages||{})[0],url=page?.thumbnail?.source;
+     if(!url||!/^https:\/\/upload\.wikimedia\.org\//i.test(url))return;
+     photos[clean.toLowerCase()]=url;
+     try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');cached[key]=url;sessionStorage.setItem(cachedKey,JSON.stringify(cached));}catch{}
+     applyArtistPhoto(clean,url);
+   }catch(error){console.info('PULSO: foto indisponível para '+clean,error);}
+   finally{photoLookupPending.delete(key);}
  }
  function artistPhoto(name){
    const photos=window.PULSO_ARTIST_PHOTOS||{},key=catalogKey(name);
@@ -196,7 +209,6 @@
    requestArtistPhoto(name);
    return '';
  }
-
  function canonicalArtist(row){
    const catalog=Array.isArray(window.PULSO54?.sets)?window.PULSO54.sets:[];
    const id=String(row?.id||'');
