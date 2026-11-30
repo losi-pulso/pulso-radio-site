@@ -510,3 +510,21 @@ img{max-width:100%}
   .mobile-nav.open{display:flex;visibility:visible;opacity:1;pointer-events:auto}
   body.pulso-menu-open{overflow:hidden}
 }
+
+/* PULSO 6.0.8 — mobile page scroll must remain available while radio is open */
+@media(max-width:760px){
+  html{scroll-behavior:auto!important;scroll-padding-top:78px;}
+  html.radio-player-open,
+  body.radio-player-open{
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:auto!important;
+    touch-action:pan-y!important;
+  }
+  body.radio-player-open{position:static!important;}
+  .radio-dock:not([hidden]):not(.is-minimized){
+    touch-action:pan-y!important;
+    overscroll-behavior-y:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+}
