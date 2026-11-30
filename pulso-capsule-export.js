@@ -85,12 +85,12 @@
    t(ctx,value+' MINUTOS',74,isStory?698:573,'900 73px Arial,sans-serif','#80ebae',935);
    t(ctx,'PESSOAL • '+(snapshot.period==='month'?'MENSAL':'SEMANAL')+' • '+num(snapshot.setsCount??snapshot.sets.length)+' SETS',77,isStory?747:616,'700 21px Arial,sans-serif','#bcd5bb',900);
  }
- function rows(ctx,items,x,y,maxWidth,kind,limit=5){
+ function rows(ctx,items,x,y,maxWidth,kind,limit=5,rankPrefix=''){
    const rowH=kind==='story'?64:72;
    if(!items.length){t(ctx,'Comece a ouvir para gerar seu ranking.',x,y+32,'500 22px Arial,sans-serif','#91a995',maxWidth);return;}
    items.slice(0,limit).forEach((item,i)=>{
      const rowY=y+i*rowH,label=item.name||item.title||'';
-     t(ctx,String(i+1).padStart(2,'0'),x,rowY,'900 27px Arial,sans-serif','#b7ffa5');
+     t(ctx,rankPrefix+String(i+1).padStart(2,'0'),x,rowY,'900 23px Arial,sans-serif','#b7ffa5');
      t(ctx,label,x+57,rowY,'700 25px Arial,sans-serif','#f6fff1',maxWidth-58);
      const sub=item.seconds!==undefined?time(item.seconds):(item.artist||'')+' · '+(Number(item.count)||0)+'×';
      t(ctx,sub,x+57,rowY+28,'500 19px Arial,sans-serif','#9bb59c',maxWidth-58);
@@ -141,19 +141,21 @@
      t(ctx,'FAIXAS',556,1170,'900 26px Arial,sans-serif','#c7ff97');
      ctx.strokeStyle='rgba(170,233,171,.20)';ctx.lineWidth=2;
      ctx.beginPath();ctx.moveTo(537,1140);ctx.lineTo(537,1510);ctx.stroke();
-     artistRows(ctx,(snapshot.artists||[]).slice(1),88,1230,425,kind,4,2);
-     rows(ctx,snapshot.tracks,556,1230,405,kind,5);
+     const leaderKey=normalizeArtist(snapshot.artists?.[0]?.name||'');
+     const remainingArtists=(snapshot.artists||[]).filter((artist,index)=>index>0&&normalizeArtist(artist.name)!==leaderKey).filter((artist,index,array)=>array.findIndex(other=>normalizeArtist(other.name)===normalizeArtist(artist.name))===index).slice(0,4);
+     artistRows(ctx,remainingArtists,88,1230,425,kind,4,2);
+     rows(ctx,snapshot.tracks,556,1230,405,kind,5,'FAIXA ');
      ctx.beginPath();ctx.moveTo(85,1550);ctx.lineTo(992,1550);ctx.stroke();
      t(ctx,'SETS QUE MARCARAM SUA SESSÃO',87,1605,'900 25px Arial,sans-serif','#c7ff97');
-     rows(ctx,snapshot.sets,89,1665,865,kind,2);
+     rows(ctx,snapshot.sets,89,1665,865,kind,2,'SET ');
      t(ctx,'SUA MÚSICA. SUA HISTÓRIA. SUA FREQUÊNCIA.',81,1880,'800 18px Arial,sans-serif','#b8d3b5');
      t(ctx,'PULSO RADIO × LØSI  ·  pulso-radio-site.pages.dev',81,1913,'700 16px Arial,sans-serif','#c7ff97');
    }else{
      rect(ctx,57,674,966,335,22,'rgba(19,37,28,.8)');
      t(ctx,'DJS FAVORITOS',79,723,'900 29px Arial,sans-serif','#c7ff97');
      t(ctx,'FAIXAS REGISTRADAS',544,723,'900 28px Arial,sans-serif','#c7ff97');
-     artistRows(ctx,snapshot.artists,81,774,437,kind,3);
-     rows(ctx,snapshot.tracks,547,774,425,kind,3);
+     artistRows(ctx,(snapshot.artists||[]).filter((artist,index,array)=>array.findIndex(other=>normalizeArtist(other.name)===normalizeArtist(artist.name))===index),81,774,437,kind,3);
+     rows(ctx,snapshot.tracks,547,774,425,kind,3,'FAIXA ');
      t(ctx,'pulso-radio-site.pages.dev',74,1046,'700 23px Arial,sans-serif','#c7ff97');
    }
  }
