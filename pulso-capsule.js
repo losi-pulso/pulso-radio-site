@@ -162,10 +162,30 @@
 
  const artistKey=name=>norm(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
  const catalogKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
+ const photoLookupPending=new Set();
+ function requestArtistPhoto(name){
+   const clean=norm(name),key=catalogKey(clean),photos=window.PULSO_ARTIST_PHOTOS||(window.PULSO_ARTIST_PHOTOS={});
+   if(!clean||key.length<3||photoLookupPending.has(key)||Object.keys(photos).some(k=>key===catalogKey(k)||key.includes(catalogKey(k))))return;
+   photoLookupPending.add(key);
+   const cachedKey='pulso_artist_photo_cache_v1';
+   try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');if(cached[key]){photos[clean.toLowerCase()]=cached[key];photoLookupPending.delete(key);draw();return;}}catch{}
+   const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:clean+' DJ electronic music',gsrlimit:'1',prop:'pageimages',piprop:'thumbnail',pithumbsize:'640',format:'json',origin:'*'});
+   fetch('https://en.wikipedia.org/w/api.php?'+params.toString(),{headers:{Accept:'application/json'}})
+    .then(r=>{if(!r.ok)throw new Error('photo lookup');return r.json();})
+    .then(data=>{
+      const page=Object.values(data?.query?.pages||{})[0],url=page?.thumbnail?.source;
+      if(!url||!/^https:\/\/upload\.wikimedia\.org\//i.test(url))return;
+      photos[clean.toLowerCase()]=url;
+      try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');cached[key]=url;sessionStorage.setItem(cachedKey,JSON.stringify(cached));}catch{}
+      draw();
+    }).catch(()=>{}).finally(()=>photoLookupPending.delete(key));
+ }
  function artistPhoto(name){
    const photos=window.PULSO_ARTIST_PHOTOS||{},key=catalogKey(name);
-   const match=Object.keys(photos).find(k=>key.includes(catalogKey(k))||catalogKey(k).includes(key));
-   return match?photos[match]:'';
+   const match=Object.keys(photos).find(k=>key===catalogKey(k)||key.includes(catalogKey(k))||catalogKey(k).includes(key));
+   if(match)return photos[match];
+   requestArtistPhoto(name);
+   return '';
  }
 
  function canonicalArtist(row){
@@ -249,7 +269,7 @@
    $('pulsoCapsuleSetsCount').textContent=String(rows.length?new Set(rows.map(r=>r.id)).size:0);
    document.querySelectorAll('[data-capsule-period]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.capsulePeriod===period)));
    const empty=what=>'<div class="capsule-empty">'+what+'</div>';
-   $('pulsoCapsuleArtists').innerHTML=artists.length?artists.map((a,i)=>{const photo=artistPhoto(a.name);const initials=a.name.split(/\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase();return '<button type="button" class="capsule-list-item capsule-artist-link" data-capsule-artist="'+escape(artistKey(a.name))+'" aria-expanded="'+(expandedArtist===artistKey(a.name))+'"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-avatar">'+(photo?'<img src="'+escape(photo)+'" alt="Foto de '+escape(a.name)+'" loading="lazy" decoding="async">':'<b>'+escape(initials)+'</b>')+'</span><span class="capsule-list-name">'+escape(a.name)+'<small>'+a.sets.length+' set(s) vinculados · ver sets ↗</small></span><span class="capsule-duration">'+dur(a.seconds)+'</span></button>';}).join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');
+   $('pulsoCapsuleArtists').innerHTML=artists.length?artists.map((a,i)=>{const photo=artistPhoto(a.name);const initials=a.name.split(/\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase();return '<button type="button" class="capsule-list-item capsule-artist-link" data-capsule-artist="'+escape(artistKey(a.name))+'" aria-expanded="'+(expandedArtist===artistKey(a.name))+'"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-avatar">'+(photo?'<img src="'+escape(photo)+'" alt="Foto de '+escape(a.name)+'" loading="lazy" decoding="async">':'<b>'+escape(initials)+'</b>')+'</span><span class="capsule-list-name">'+escape(a.name)+'<small>'+a.sets.length+' set(s) vinculados · toque para ver sets</small></span><span class="capsule-duration">'+dur(a.seconds)+'</span></button>';}).join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');
    renderArtistSets(artistGroups);
    $('pulsoCapsuleSets').innerHTML=sets.length?sets.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'</span><span class="capsule-duration">'+dur(a.seconds)+'</span></div>').join(''):empty('Os sets mais reproduzidos aparecerão aqui.');
    $('pulsoCapsuleTracks').innerHTML=tracks.length?tracks.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.title)+'<small>'+escape(a.artist)+' · '+(a.confirmed?'Identificada':'Registrada manualmente')+'</small></span><span class="capsule-duration">'+a.count+'×</span></div>').join(''):empty('Ainda não há faixas identificadas. O nome do DJ set não é considerado uma música.');
