@@ -163,12 +163,21 @@
  const artistKey=name=>norm(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
  const catalogKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
  const photoLookupPending=new Set();
+ function applyArtistPhoto(name,url){
+   const key=artistKey(name);
+   const button=[...document.querySelectorAll('#pulsoCapsuleArtists [data-capsule-artist]')].find(el=>el.dataset.capsuleArtist===key);
+   const avatar=button?.querySelector('.capsule-avatar');
+   if(!avatar||avatar.querySelector('img'))return;
+   const img=document.createElement('img');img.src=url;img.alt='Foto de '+name;img.loading='lazy';img.decoding='async';
+   img.onerror=()=>{img.remove()};
+   avatar.replaceChildren(img);
+ }
  function requestArtistPhoto(name){
    const clean=norm(name),key=catalogKey(clean),photos=window.PULSO_ARTIST_PHOTOS||(window.PULSO_ARTIST_PHOTOS={});
    if(!clean||key.length<3||photoLookupPending.has(key)||Object.keys(photos).some(k=>key===catalogKey(k)||key.includes(catalogKey(k))))return;
    photoLookupPending.add(key);
    const cachedKey='pulso_artist_photo_cache_v1';
-   try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');if(cached[key]){photos[clean.toLowerCase()]=cached[key];photoLookupPending.delete(key);draw();return;}}catch{}
+   try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');if(cached[key]){photos[clean.toLowerCase()]=cached[key];photoLookupPending.delete(key);applyArtistPhoto(clean,cached[key]);return;}}catch{}
    const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:clean+' DJ electronic music',gsrlimit:'1',prop:'pageimages',piprop:'thumbnail',pithumbsize:'640',format:'json',origin:'*'});
    fetch('https://en.wikipedia.org/w/api.php?'+params.toString(),{headers:{Accept:'application/json'}})
     .then(r=>{if(!r.ok)throw new Error('photo lookup');return r.json();})
