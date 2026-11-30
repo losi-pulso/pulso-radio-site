@@ -1,4 +1,4 @@
-/* PULSO 5.15 — Capsula Sonora: estatisticas locais de escuta e faixas identificadas. */
+/* PULSO 6.0 — Cápsula Sonora: estatisticas locais de escuta e faixas identificadas. */
 (()=>{
  'use strict';
  const KEY='pulso_capsula_v1',DAY_MS=86400000,MAX_AGE_DAYS=400;
@@ -160,8 +160,55 @@
    return [...m.values()].sort((a,b)=>b.seconds-a.seconds);
  };
 
- const artistKey=name=>norm(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
- const catalogKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
+ const artistKey=name=>norm(name).replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
+ const catalogKey=name=>String(name||'').replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
+ const photoLookupPending=new Set(),photoFallbackTried=new Set();
+ function applyArtistPhoto(name,url){
+   const key=artistKey(name);
+   const button=[...document.querySelectorAll('#pulsoCapsuleArtists [data-capsule-artist]')].find(el=>el.dataset.capsuleArtist===key);
+   const avatar=button?.querySelector('.capsule-avatar');
+   if(!avatar||!url)return;
+   const current=avatar.querySelector('img');
+   if(current?.dataset.photoUrl===url)return;
+   const img=document.createElement('img');img.src=url;img.alt='Foto de '+name;img.loading='lazy';img.decoding='async';img.dataset.photoUrl=url;
+   img.onerror=()=>{img.remove();requestArtistPhoto(name,true);};
+   avatar.replaceChildren(img);
+ }
+ async function requestArtistPhoto(name,force=false){
+   const clean=norm(name),key=catalogKey(clean),photos=window.PULSO_ARTIST_PHOTOS||(window.PULSO_ARTIST_PHOTOS={});
+   if(!clean||key.length<3||photoLookupPending.has(key)||(!force&&Object.keys(photos).some(k=>key===catalogKey(k)||key.includes(catalogKey(k)))))return;
+   if(photoFallbackTried.has(key))return;
+   photoLookupPending.add(key);photoFallbackTried.add(key);
+   const cachedKey='pulso_artist_photo_cache_v2';
+   try{
+     const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');
+     if(cached[key]){photos[clean.toLowerCase()]=cached[key];applyArtistPhoto(clean,cached[key]);return;}
+   }catch{}
+   try{
+     const params=new URLSearchParams({action:'query',list:'search',srsearch:'"'+clean+'" DJ',srlimit:'6',format:'json',origin:'*'});
+     const response=await fetch('https://en.wikipedia.org/w/api.php?'+params.toString(),{headers:{Accept:'application/json'}});
+     if(!response.ok)throw new Error('Wikipedia search unavailable');
+     const result=await response.json(),matches=(result?.query?.search||[]);
+     const title=matches.find(item=>catalogKey(item.title).includes(key)||key.includes(catalogKey(item.title)))?.title||matches[0]?.title;
+     if(!title)return;
+     const pageParams=new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'640',titles:title,format:'json',origin:'*'});
+     const pageResponse=await fetch('https://en.wikipedia.org/w/api.php?'+pageParams.toString(),{headers:{Accept:'application/json'}});
+     if(!pageResponse.ok)throw new Error('Wikipedia image unavailable');
+     const pageData=await pageResponse.json(),page=Object.values(pageData?.query?.pages||{})[0],url=page?.thumbnail?.source;
+     if(!url||!/^https:\/\/upload\.wikimedia\.org\//i.test(url))return;
+     photos[clean.toLowerCase()]=url;
+     try{const cached=JSON.parse(sessionStorage.getItem(cachedKey)||'{}');cached[key]=url;sessionStorage.setItem(cachedKey,JSON.stringify(cached));}catch{}
+     applyArtistPhoto(clean,url);
+   }catch(error){console.info('PULSO: foto indisponível para '+clean,error);}
+   finally{photoLookupPending.delete(key);}
+ }
+ function artistPhoto(name){
+   const photos=window.PULSO_ARTIST_PHOTOS||{},key=catalogKey(name);
+   const match=Object.keys(photos).find(k=>key===catalogKey(k)||key.includes(catalogKey(k))||catalogKey(k).includes(key));
+   if(match)return photos[match];
+   requestArtistPhoto(name);
+   return '';
+ }
  function canonicalArtist(row){
    const catalog=Array.isArray(window.PULSO54?.sets)?window.PULSO54.sets:[];
    const id=String(row?.id||'');
@@ -198,10 +245,11 @@
    let host=$('pulsoCapsuleArtistSets');
    if(!host){host=document.createElement('div');host.id='pulsoCapsuleArtistSets';list.insertAdjacentElement('afterend',host);}
    const artist=artists.find(a=>artistKey(a.name)===expandedArtist);
-   if(!artist){host.hidden=true;host.innerHTML='';return;}
+   if(!artist){host.hidden=true;if(host.innerHTML)host.innerHTML='';host.dataset.renderKey='';return;}
    host.hidden=false;
-   host.innerHTML='<div class="capsule-artist-detail-head"><strong>'+escape(artist.name)+'</strong><span>'+artist.sets.length+' set(s) · '+dur(artist.seconds)+'</span></div>'+
+   const detailMarkup='<div class="capsule-artist-detail-head"><strong>'+escape(artist.name)+'</strong><span>'+artist.sets.length+' set(s) · '+dur(artist.seconds)+'</span></div>'+
      (artist.sets.length?artist.sets.map((set,i)=>'<div class="capsule-artist-set"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(set.title)+'<small>'+dur(set.seconds)+' ouvidos</small></span>'+(set.id?'<button type="button" class="capsule-play-set" data-capsule-play="'+escape(set.id)+'">OUVIR</button>':'')+'</div>').join(''):'<p class="capsule-empty">Nenhum set associado a este artista neste período.</p>');
+   if(host.dataset.renderKey!==detailMarkup){host.innerHTML=detailMarkup;host.dataset.renderKey=detailMarkup;}
    if(!$('pulsoCapsuleArtistSetStyles')){const style=document.createElement('style');style.id='pulsoCapsuleArtistSetStyles';style.textContent=`
 #pulsoCapsuleArtists .capsule-artist-link{position:relative;width:100%;text-align:left;cursor:pointer;color:#eff8ed;border:1px solid #ffffff10;border-radius:13px;padding:12px 11px;background:linear-gradient(110deg,#ffffff08,#ffffff02);font:inherit;transition:transform .18s,border-color .18s,background .18s;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:11px}
 #pulsoCapsuleArtists .capsule-artist-link:hover{transform:translateY(-1px);border-color:#c7ed8360;background:linear-gradient(110deg,#c7ed8315,#ffffff03)}
@@ -243,10 +291,13 @@
    $('pulsoCapsuleSetsCount').textContent=String(rows.length?new Set(rows.map(r=>r.id)).size:0);
    document.querySelectorAll('[data-capsule-period]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.capsulePeriod===period)));
    const empty=what=>'<div class="capsule-empty">'+what+'</div>';
-   $('pulsoCapsuleArtists').innerHTML=artists.length?artists.map((a,i)=>'<button type="button" class="capsule-list-item capsule-artist-link" data-capsule-artist="'+escape(artistKey(a.name))+'" aria-expanded="'+(expandedArtist===artistKey(a.name))+'"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'<small>'+a.sets.length+' set(s) vinculados · ver sets ↗</small></span><span class="capsule-duration">'+dur(a.seconds)+'</span></button>').join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');
+   const artistMarkup=artists.length?artists.map((a,i)=>{const photo=artistPhoto(a.name);const initials=a.name.split(/\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase();return '<button type="button" class="capsule-list-item capsule-artist-link" data-capsule-artist="'+escape(artistKey(a.name))+'" aria-expanded="'+(expandedArtist===artistKey(a.name))+'"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-avatar">'+(photo?'<img src="'+escape(photo)+'" alt="Foto de '+escape(a.name)+'" loading="lazy" decoding="async">':'<b>'+escape(initials)+'</b>')+'</span><span class="capsule-list-name">'+escape(a.name)+'<small>'+a.sets.length+' set(s) vinculados · toque para ver sets</small></span><span class="capsule-duration">'+dur(a.seconds)+'</span></button>';}).join(''):empty('Seus DJs mais ouvidos aparecerão aqui assim que você ouvir um set com som.');
+   const artistList=$('pulsoCapsuleArtists');if(artistList.innerHTML!==artistMarkup)artistList.innerHTML=artistMarkup;
    renderArtistSets(artistGroups);
-   $('pulsoCapsuleSets').innerHTML=sets.length?sets.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'</span><span class="capsule-duration">'+dur(a.seconds)+'</span></div>').join(''):empty('Os sets mais reproduzidos aparecerão aqui.');
-   $('pulsoCapsuleTracks').innerHTML=tracks.length?tracks.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.title)+'<small>'+escape(a.artist)+' · '+(a.confirmed?'Identificada':'Registrada manualmente')+'</small></span><span class="capsule-duration">'+a.count+'×</span></div>').join(''):empty('Ainda não há faixas identificadas. O nome do DJ set não é considerado uma música.');
+   const setsMarkup=sets.length?sets.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.name)+'</span><span class="capsule-duration">'+dur(a.seconds)+'</span></div>').join(''):empty('Os sets mais reproduzidos aparecerão aqui.');
+   const setsList=$('pulsoCapsuleSets');if(setsList.innerHTML!==setsMarkup)setsList.innerHTML=setsMarkup;
+   const tracksMarkup=tracks.length?tracks.map((a,i)=>'<div class="capsule-list-item"><span class="capsule-number">'+(i+1)+'</span><span class="capsule-list-name">'+escape(a.title)+'<small>'+escape(a.artist)+' · '+(a.confirmed?'Identificada':'Registrada manualmente')+'</small></span><span class="capsule-duration">'+a.count+'×</span></div>').join(''):empty('Ainda não há faixas identificadas. O nome do DJ set não é considerado uma música.');
+   const tracksList=$('pulsoCapsuleTracks');if(tracksList.innerHTML!==tracksMarkup)tracksList.innerHTML=tracksMarkup;
    const scope=$('pulsoCapsuleStatus');
    if(scope)scope.textContent=cloudReady?'Histórico sincronizado da sua conta, reunindo os dispositivos que enviaram dados ao PULSO.':'Histórico local deste aparelho. Entre na conta e aguarde a sincronização para reunir dados de outros dispositivos.';
    const personal=document.querySelector('.capsule-personal');if(personal)personal.textContent=cloudReady?'CONTA SINCRONIZADA · DISPOSITIVOS CONECTADOS':'DADOS LOCAIS · SINCRONIZAÇÃO PENDENTE';
@@ -273,7 +324,7 @@
      y+=36;
    }
    txt('Dados locais do PULSO · Faixas dos sets não são inferidas automaticamente',66,1545,20,'#8ca48c',500);
-   txt('sunny-paletas-ca93b2.netlify.app',66,1590,21,'#d1ff6b',600);
+   txt('pulso-radio-site.pages.dev',66,1590,21,'#d1ff6b',600);
    const link=document.createElement('a');link.download='capsula-sonora-pulso-'+period+'.png';link.href=canvas.toDataURL('image/png');link.click();
  }
  function onIdentification(event){

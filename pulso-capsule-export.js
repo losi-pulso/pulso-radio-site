@@ -3,6 +3,42 @@
  'use strict';
  const $=id=>document.getElementById(id);
  const URL_API=window.URL||window.webkitURL;
+ const photoCache=new Map();
+ const normalizeArtist=s=>String(s||'').replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const storyPhotoFallbacks=new Set();
+ async function fallbackStoryPhoto(name,img){
+   const key=normalizeArtist(name);if(!key||storyPhotoFallbacks.has(key))return;
+   storyPhotoFallbacks.add(key);
+   try{
+     const params=new URLSearchParams({action:'query',list:'search',srsearch:'"'+name+'" DJ',srlimit:'6',format:'json',origin:'*'});
+     const response=await fetch('https://en.wikipedia.org/w/api.php?'+params.toString(),{headers:{Accept:'application/json'}});
+     if(!response.ok)return;
+     const data=await response.json(),matches=data?.query?.search||[];
+     const title=matches.find(item=>normalizeArtist(item.title).includes(key)||key.includes(normalizeArtist(item.title)))?.title||matches[0]?.title;
+     if(!title)return;
+     const p=new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'640',titles:title,format:'json',origin:'*'});
+     const pageResponse=await fetch('https://en.wikipedia.org/w/api.php?'+p.toString(),{headers:{Accept:'application/json'}});
+     if(!pageResponse.ok)return;
+     const pageData=await pageResponse.json(),url=Object.values(pageData?.query?.pages||{})[0]?.thumbnail?.source;
+     if(!url||!/^https:\/\/upload\.wikimedia\.org\//i.test(url))return;
+     const cached=new Image();cached.crossOrigin='anonymous';cached.decoding='async';cached.src=url;photoCache.set(url,cached);
+     window.PULSO_ARTIST_PHOTOS=window.PULSO_ARTIST_PHOTOS||{};window.PULSO_ARTIST_PHOTOS[String(name).toLowerCase()]=url;
+     img.src=url;
+   }catch(error){console.info('PULSO Story: fallback de foto indisponível',error);}
+ }
+ function artistPhoto(name){
+   const photos=window.PULSO_ARTIST_PHOTOS||{},n=normalizeArtist(name);
+   const key=Object.keys(photos).find(k=>n===normalizeArtist(k)||n.includes(normalizeArtist(k))||normalizeArtist(k).includes(n));
+   if(!key)return null;
+   const url=photos[key];
+   if(!photoCache.has(url)){
+     const img=new Image();img.crossOrigin='anonymous';img.decoding='async';img.referrerPolicy='no-referrer';
+     img.onerror=()=>fallbackStoryPhoto(name,img);
+     img.src=url;photoCache.set(url,img);
+   }
+   return photoCache.get(url);
+ }
+ Object.keys(window.PULSO_ARTIST_PHOTOS||{}).slice(0,36).forEach(name=>artistPhoto(name));
  let previewUrl=null,previewFile=null;
  let isBusy=false;
  const getData=()=>window.PULSO_CAPSULE?.getSnapshot?.();
@@ -19,22 +55,21 @@
  function rect(ctx,x,y,w,h,r,color){
    ctx.fillStyle=color;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);ctx.fill();
  }
- function background(ctx,kind){
+ function background(ctx,kind,leader,phase=0){
    const w=1080,h=kind==='story'?1920:1080;
+   ctx.fillStyle='#0a110d';ctx.fillRect(0,0,w,h);
    const grad=ctx.createLinearGradient(0,0,w,h);
-   grad.addColorStop(0,'#19342c');grad.addColorStop(.42,'#0d1917');grad.addColorStop(1,'#09120f');
+   grad.addColorStop(0,'#17271c');grad.addColorStop(.48,'#0b1510');grad.addColorStop(1,'#050a08');
    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
-   const flare=ctx.createRadialGradient(900,200,0,900,200,520);
-   flare.addColorStop(0,'rgba(149,255,158,0.17)');flare.addColorStop(1,'rgba(149,255,158,0)');
+   const pulse=.5+.5*Math.sin(phase*Math.PI*2);
+   const flare=ctx.createRadialGradient(885,215,0,885,215,520+Math.sin(phase*Math.PI*2)*55);
+   flare.addColorStop(0,'rgba(149,255,158,'+(0.12+pulse*.10)+')');flare.addColorStop(1,'rgba(149,255,158,0)');
    ctx.fillStyle=flare;ctx.fillRect(0,0,w,720);
-   ctx.strokeStyle='rgba(197,255,124,.25)';ctx.lineWidth=3;
-   [155,211,271].forEach(r=>{ctx.beginPath();ctx.arc(885,215,r,0,Math.PI*2);ctx.stroke()});
-   ctx.strokeStyle='rgba(216,255,169,.35)';ctx.lineWidth=2;
-   for(let a=0;a<24;a++){const theta=a*Math.PI/12;
-     const x=885+236*Math.cos(theta),y=215+236*Math.sin(theta);
-     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+10*Math.cos(theta),y+10*Math.sin(theta));ctx.stroke();
-   }
-   ctx.fillStyle='rgba(198,255,128,.08)';ctx.beginPath();ctx.arc(885,215,145,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='rgba(197,255,124,'+(.16+pulse*.15)+')';ctx.lineWidth=3;
+   [155,211,271].forEach((r,i)=>{ctx.beginPath();ctx.arc(885,215,r+Math.sin(phase*Math.PI*2+i)*8,0,Math.PI*2);ctx.stroke()});
+   ctx.strokeStyle='rgba(216,255,169,.28)';ctx.lineWidth=2;
+   for(let a=0;a<24;a++){const theta=a*Math.PI/12+phase*Math.PI*.16;const x=885+236*Math.cos(theta),y=215+236*Math.sin(theta);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+10*Math.cos(theta),y+10*Math.sin(theta));ctx.stroke();}
+   ctx.fillStyle='rgba(198,255,128,'+(.05+pulse*.04)+')';ctx.beginPath();ctx.arc(885,215,145+pulse*7,0,Math.PI*2);ctx.fill();
    ctx.fillStyle='#c6ff7c';ctx.beginPath();ctx.arc(885,215,26,0,Math.PI*2);ctx.fill();
  }
  function header(ctx,snapshot,kind){
@@ -50,47 +85,107 @@
    t(ctx,value+' MINUTOS',74,isStory?698:573,'900 73px Arial,sans-serif','#80ebae',935);
    t(ctx,'PESSOAL • '+(snapshot.period==='month'?'MENSAL':'SEMANAL')+' • '+num(snapshot.setsCount??snapshot.sets.length)+' SETS',77,isStory?747:616,'700 21px Arial,sans-serif','#bcd5bb',900);
  }
- function rows(ctx,items,x,y,maxWidth,kind,limit=5){
-   const rowH=kind==='story'?79:72;
+ function rows(ctx,items,x,y,maxWidth,kind,limit=5,rankPrefix=''){
+   const rowH=kind==='story'?64:72;
    if(!items.length){t(ctx,'Comece a ouvir para gerar seu ranking.',x,y+32,'500 22px Arial,sans-serif','#91a995',maxWidth);return;}
    items.slice(0,limit).forEach((item,i)=>{
-     const rowY=y+i*rowH, label=item.name||item.title||'';
-     t(ctx,String(i+1).padStart(2,'0'),x,rowY,'900 27px Arial,sans-serif','#b7ffa5');
+     const rowY=y+i*rowH,label=item.name||item.title||'';
+     t(ctx,rankPrefix+String(i+1).padStart(2,'0'),x,rowY,'900 23px Arial,sans-serif','#b7ffa5');
      t(ctx,label,x+57,rowY,'700 25px Arial,sans-serif','#f6fff1',maxWidth-58);
-     const sub=item.seconds!==undefined?time(item.seconds):
-       (item.artist||'')+' · '+(Number(item.count)||0)+'×';
+     const sub=item.seconds!==undefined?time(item.seconds):(item.artist||'')+' · '+(Number(item.count)||0)+'×';
      t(ctx,sub,x+57,rowY+28,'500 19px Arial,sans-serif','#9bb59c',maxWidth-58);
    });
  }
- function exportCanvas(snapshot,kind){
-   const canvas=document.createElement('canvas');
-   const story=kind==='story';
-   canvas.width=1080;canvas.height=story?1920:1080;
-   const ctx=canvas.getContext('2d',{alpha:false});
+ function artistRows(ctx,items,x,y,maxWidth,kind,limit=5,startRank=1){
+   const rowH=kind==='story'?64:72;
+   if(!items.length){t(ctx,'Comece a ouvir para gerar seu ranking.',x,y+32,'500 22px Arial,sans-serif','#91a995',maxWidth);return;}
+   items.slice(0,limit).forEach((item,i)=>{
+     const rowY=y+i*rowH;
+     t(ctx,String(i+startRank).padStart(2,'0'),x,rowY,'900 24px Arial,sans-serif','#b7ffa5');
+     t(ctx,item.name||'',x+57,rowY,'700 23px Arial,sans-serif','#f6fff1',maxWidth-62);
+     t(ctx,time(item.seconds),x+57,rowY+27,'500 18px Arial,sans-serif','#9bb59c',maxWidth-62);
+     if(i<Math.min(items.length,limit)-1){ctx.strokeStyle='rgba(199,255,125,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+57,rowY+39);ctx.lineTo(x+maxWidth-8,rowY+39);ctx.stroke();}
+   });
+ }
+ function waitForArtistPhotos(snapshot,timeout=900){
+   const names=(snapshot.artists||[]).map(a=>a.name).filter(Boolean);
+   const images=names.map(name=>artistPhoto(name)).filter(Boolean);
+   const pending=images.filter(img=>!img.complete);
+   if(!pending.length)return Promise.resolve();
+   return Promise.race([
+     Promise.all(pending.map(img=>new Promise(resolve=>{
+       img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});
+     }))),
+     new Promise(resolve=>setTimeout(resolve,timeout))
+   ]);
+ }
+ function leaderHero(ctx,snapshot){
+   const leader=snapshot.artists?.[0],x=60,y=790,w=960,h=235;
+   const grad=ctx.createLinearGradient(x,y,x+w,y+h);grad.addColorStop(0,'#243d2b');grad.addColorStop(.55,'#15251b');grad.addColorStop(1,'#0d1712');
+   rect(ctx,x,y,w,h,26,grad);
+   ctx.save();ctx.strokeStyle='rgba(199,255,125,.45)';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,w-2,h-2);ctx.restore();
+   t(ctx,'TOP 01',x+42,y+75,'900 27px Arial,sans-serif','#c7ff97');
+   t(ctx,leader?.name||'Sua jornada começa aqui',x+42,y+139,'900 48px Arial,sans-serif','#ffffff',850);
+   t(ctx,time(leader?.seconds||0)+' DE ESCUTA',x+44,y+183,'700 23px Arial,sans-serif','#b5d6b0',820);
+   t(ctx,'ARTISTA MAIS OUVIDO · PULSO SELECTED',x+44,y+211,'700 15px Arial,sans-serif','#8eae91',820);
+ }
+ function paintCanvas(canvas,snapshot,kind,phase=0){
+   const story=kind==='story',ctx=canvas.getContext('2d',{alpha:false});
    if(!ctx)throw new Error('Seu navegador não liberou a criação da imagem.');
-   background(ctx,kind);header(ctx,snapshot,kind);
+   background(ctx,kind,snapshot.artists?.[0],phase);header(ctx,snapshot,kind);
    if(story){
-     rect(ctx,60,790,960,925,24,'rgba(19,37,28,.82)');
-     t(ctx,'ARTISTAS MAIS OUVIDOS',84,865,'900 29px Arial,sans-serif','#c7ff97');
-     t(ctx,'MÚSICAS REGISTRADAS',553,865,'900 26px Arial,sans-serif','#c7ff97');
-     ctx.strokeStyle='rgba(170,233,171,.18)';ctx.lineWidth=2;
-     ctx.beginPath();ctx.moveTo(537,827);ctx.lineTo(537,1262);ctx.stroke();
-     rows(ctx,snapshot.artists,88,940,425,kind,5);
-     rows(ctx,snapshot.tracks,556,940,405,kind,5);
-     ctx.beginPath();ctx.moveTo(85,1350);ctx.lineTo(992,1350);ctx.stroke();
-     t(ctx,'SEUS SETS MAIS OUVIDOS',87,1411,'900 30px Arial,sans-serif','#c7ff97');
-     rows(ctx,snapshot.sets,89,1478,865,kind,3);
-     t(ctx,'Dados estimados de reprodução neste navegador',81,1825,'500 22px Arial,sans-serif','#9fbaa3');
-     t(ctx,'sunny-paletas-ca93b2.netlify.app',81,1870,'700 25px Arial,sans-serif','#c7ff97');
+     leaderHero(ctx,snapshot);
+     rect(ctx,60,1050,960,795,24,'rgba(13,27,19,.91)');
+     t(ctx,'SEU RANKING',86,1110,'900 23px Arial,sans-serif','#c7ff97');
+     t(ctx,'ARTISTAS MAIS OUVIDOS',86,1170,'900 26px Arial,sans-serif','#c7ff97');
+     t(ctx,'FAIXAS',556,1170,'900 26px Arial,sans-serif','#c7ff97');
+     ctx.strokeStyle='rgba(170,233,171,.20)';ctx.lineWidth=2;
+     ctx.beginPath();ctx.moveTo(537,1140);ctx.lineTo(537,1510);ctx.stroke();
+     const leaderKey=normalizeArtist(snapshot.artists?.[0]?.name||'');
+     const remainingArtists=(snapshot.artists||[]).filter((artist,index)=>index>0&&normalizeArtist(artist.name)!==leaderKey).filter((artist,index,array)=>array.findIndex(other=>normalizeArtist(other.name)===normalizeArtist(artist.name))===index).slice(0,4);
+     artistRows(ctx,remainingArtists,88,1230,425,kind,4,2);
+     rows(ctx,snapshot.tracks,556,1230,405,kind,5,'FAIXA ');
+     ctx.beginPath();ctx.moveTo(85,1550);ctx.lineTo(992,1550);ctx.stroke();
+     t(ctx,'SETS QUE MARCARAM SUA SESSÃO',87,1605,'900 25px Arial,sans-serif','#c7ff97');
+     rows(ctx,snapshot.sets,89,1665,865,kind,2,'SET ');
+     t(ctx,'SUA MÚSICA. SUA HISTÓRIA. SUA FREQUÊNCIA.',81,1880,'800 18px Arial,sans-serif','#b8d3b5');
+     t(ctx,'PULSO RADIO × LØSI  ·  pulso-radio-site.pages.dev',81,1913,'700 16px Arial,sans-serif','#c7ff97');
    }else{
      rect(ctx,57,674,966,335,22,'rgba(19,37,28,.8)');
      t(ctx,'DJS FAVORITOS',79,723,'900 29px Arial,sans-serif','#c7ff97');
      t(ctx,'FAIXAS REGISTRADAS',544,723,'900 28px Arial,sans-serif','#c7ff97');
-     rows(ctx,snapshot.artists,81,774,437,kind,3);
-     rows(ctx,snapshot.tracks,547,774,425,kind,3);
-     t(ctx,'sunny-paletas-ca93b2.netlify.app',74,1046,'700 23px Arial,sans-serif','#c7ff97');
+     artistRows(ctx,(snapshot.artists||[]).filter((artist,index,array)=>array.findIndex(other=>normalizeArtist(other.name)===normalizeArtist(artist.name))===index),81,774,437,kind,3);
+     rows(ctx,snapshot.tracks,547,774,425,kind,3,'FAIXA ');
+     t(ctx,'pulso-radio-site.pages.dev',74,1046,'700 23px Arial,sans-serif','#c7ff97');
    }
-   return canvas;
+ }
+ function exportCanvas(snapshot,kind){
+   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=kind==='story'?1920:1080;
+   paintCanvas(canvas,snapshot,kind,0);return canvas;
+ }
+ async function generateAnimatedStory(){
+   const snapshot=getData();if(!snapshot)throw new Error('Abra a Cápsula Sonora e tente novamente.');
+   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw new Error('Este navegador não oferece gravação de vídeo.');
+   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;paintCanvas(canvas,snapshot,'story',0);
+   paintCanvas(canvas,snapshot,'story',0);
+   const stream=canvas.captureStream(12);
+   const mime=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+   if(!mime)throw new Error('Formato de vídeo não disponível neste navegador.');
+   const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000}),parts=[];
+   const blob=await new Promise((resolve,reject)=>{
+     recorder.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
+     recorder.onerror=e=>reject(e.error||new Error('Falha ao gerar o vídeo.'));
+     recorder.onstop=()=>resolve(new Blob(parts,{type:mime.split(';')[0]}));
+     recorder.start(500);
+     const start=performance.now();
+     const timer=setInterval(()=>{
+       const elapsed=performance.now()-start;
+       paintCanvas(canvas,snapshot,'story',Math.min(1,elapsed/6000));
+       if(elapsed>=6000){clearInterval(timer);recorder.stop();stream.getTracks().forEach(track=>track.stop());}
+     },80);
+   });
+   const ext=mime.includes('mp4')?'mp4':'webm';
+   return new File([blob],'pulso-capsula-story-animado-'+snapshot.period+'.'+ext,{type:blob.type,lastModified:Date.now()});
  }
  function dataURLtoBlob(dataURI){
    const parts=dataURI.split(','),raw=atob(parts[1]),array=new Uint8Array(raw.length);
@@ -137,38 +232,30 @@
    const ua=navigator.userAgent||'';
    return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  };
- function onExport(kind,mode){
+ async function onExport(kind,mode){
    if(isBusy)return;
    isBusy=true;
-   let file;
    try{
-     // Gerar PNG de modo síncrono mantém a ativação do toque para o Web Share do Safari.
-     file=generate(kind);
+     const snapshot=getData();if(!snapshot)throw new Error('Abra a Cápsula Sonora e tente novamente.');
+     setStatus('Montando seu Story da Cápsula Sonora…');
+     const file=generate(kind);
      if(mode==='story'&&canNativeShare(file)){
        setStatus('Escolha Instagram e, quando disponível, Stories no compartilhamento do celular.');
-       try{
-         const result=navigator.share({files:[file],title:'Minha Cápsula Sonora PULSO'});
-         Promise.resolve(result).then(()=>setStatus('Imagem entregue ao compartilhamento do celular.')).catch(e=>{
-           if(e?.name!=='AbortError'){setStatus('O compartilhamento foi bloqueado. Abra a prévia para salvar.');preview(file);}
-         }).finally(()=>{isBusy=false});
-         return;
-       }catch(e){if(e?.name!=='AbortError'){preview(file)};return}
+       try{await navigator.share({files:[file],title:'Minha Cápsula Sonora PULSO'});setStatus('Imagem entregue ao compartilhamento do celular.');}
+       catch(e){if(e?.name==='AbortError')setStatus('Compartilhamento cancelado.');else{preview(file);setStatus('A prévia está pronta para salvar e publicar no Instagram.');}}
+       return;
      }
      if(mode==='story'){
-       // Em um navegador comum não há API oficial para injetar um PNG direto no Stories.
-       preview(file,'Compartilhar direto no Stories não é suportado neste navegador. Salve a imagem e abra Instagram → Seu Story. No iPhone, toque e segure a prévia.');
-       setStatus('Story 9:16 gerado. Salve ou compartilhe a imagem pela prévia.');
+       preview(file,'Seu Story PULSO está pronto. Salve a imagem e abra Instagram → Seu Story. No iPhone, toque e segure a prévia para salvar em Fotos.');
+       setStatus('Story 9:16 gerado com ranking tipográfico.');
      }else if(isAppleMobile()){
-       // No Safari/iOS, o share nativo é mais confiável que <a download> para imagens.
        if(canNativeShare(file)){
-         const result=navigator.share({files:[file],title:kind==='story'?'Story do PULSO':'Cápsula Sonora PULSO'});
-         Promise.resolve(result).then(()=>setStatus('Imagem enviada ao compartilhamento do dispositivo.')).catch(e=>{
-           if(e?.name!=='AbortError')preview(file);
-         }).finally(()=>{isBusy=false});
-         return;
+         try{await navigator.share({files:[file],title:'Cápsula Sonora PULSO'});setStatus('Imagem enviada ao compartilhamento do dispositivo.');}
+         catch(e){if(e?.name!=='AbortError')preview(file);}
+       }else{
+         preview(file,'No iPhone ou iPad: toque e segure a imagem e selecione Salvar em Fotos.');
+         setStatus('Imagem pronta: toque e segure a prévia para salvar.');
        }
-       preview(file,'No iPhone ou iPad: toque e segure a imagem e selecione Salvar em Fotos.');
-       setStatus('Imagem pronta: toque e segure a prévia para salvar.');
      }else{
        download(file);
        setStatus(kind==='story'?'Download do Story vertical 1080 × 1920 iniciado.':'Download da imagem quadrada 1080 × 1080 iniciado.');
@@ -178,6 +265,17 @@
  }
  document.addEventListener('DOMContentLoaded',()=>{
    $('pulsoCapsuleInstagram')?.addEventListener('click',()=>onExport('story','story'));
+   $('pulsoCapsuleAnimated')?.addEventListener('click',async()=>{
+     if(isBusy)return;isBusy=true;setStatus('Criando Story animado com o DJ líder em destaque…');
+     try{
+       const file=await generateAnimatedStory();
+       if(canNativeShare(file)){
+         try{await navigator.share({files:[file],title:'Minha Cápsula Sonora PULSO'});setStatus('Story animado enviado ao compartilhamento do celular.');}
+         catch(e){if(e?.name==='AbortError')setStatus('Compartilhamento cancelado.');else{download(file);setStatus('Vídeo gerado. Salve e publique pelo Instagram.');}}
+       }else{download(file);setStatus('Vídeo gerado. Salve e publique pelo Instagram.');}
+     }catch(e){console.warn('PULSO capsule animated story:',e);setStatus('Não foi possível gerar o Story animado: '+(e?.message||'tente novamente.'));}
+     finally{isBusy=false;}
+   });
    $('pulsoCapsuleStorySave')?.addEventListener('click',()=>onExport('story','save'));
    $('pulsoCapsuleImage')?.addEventListener('click',()=>onExport('square','save'));
    $('pulsoCapsulePreviewClose')?.addEventListener('click',()=>$('pulsoCapsulePreview')?.close());

@@ -22,6 +22,9 @@ const photos={
 'fatsync':'https://eletrovibez.com/wp-content/uploads/2024/01/Conheca-Fatsync-DJ-curitibano-que-se-apresenta-na-Taraka-em-Sao-Paulo-a-convite-de-GORDO-1155x770.jpg',
 'eli iwasa':'https://revistaaldeia.com.br/fotos/g_20180808_075322_55.jpg',
 'ownboss':'https://assets.beatportal.com/images/transforms/content-item/_1200x630_crop_center-center_none/Ownboss-Beatportal.jpg',
+'anna':'https://i1.sndcdn.com/avatars-x0yb1gRzPoDPzcMK-wx5tqQ-t1080x1080.jpg',
+'guy j':'https://assets.beatportal.com/images/transforms/content-item/_820x820_crop_center-center_none/149010/Guy-J-Playlist-of-the-Week-1536x715-1718807466.webp',
+'maceo plex':'https://www.warehouse-nantes.fr/media/cache/square_1000/images/artist_image/maceo-plex.webp',
 'carl cox':'https://unvrs.b-cdn.net/images/update/2025_UNVRS_CARL-COX_RESIDENT-PAGE-HEADER_2400x1440px-1737636461.jpg',
 'kiko franco':'https://s3.playbpm.com.br/images/Kiko_Fr.7e4a96c8.fill-800x450.format-jpeg.jpegquality-85.jpg',
 'boris brejcha':'https://www.time-warp.de/imgdb/boris-brejcha.jpg',
@@ -44,6 +47,7 @@ const photos={
 'whomadewho':'https://images.squarespace-cdn.com/content/v1/62025a14fc895a544588a7f3/e498791f-3a78-4232-a341-c064e4c95aba/WhoMadeWho-by-Kristoffer-Juhl-2.jpg?format=2500w',
 'w w':'https://viberate-upload.ams3.cdn.digitaloceanspaces.com/prod/entity/artist/wandw.jpg'
 };
+window.PULSO_ARTIST_PHOTOS=photos;
 const normalize=s=>String(s||'').replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function update(){
  const track=document.getElementById('pulsoArtistRibbonTrack');

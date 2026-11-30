@@ -478,26 +478,6 @@ img{max-width:100%}
 }
 
 
-/* PULSO 5.31 — no celular, a rádio vira a área de rolagem ativa */
-@media(max-width:620px){
-  html.radio-player-open,body.radio-player-open{overflow:hidden!important;overscroll-behavior:none!important;}
-  body.radio-player-open{touch-action:none!important;}
-  .radio-dock:not([hidden]):not(.is-minimized){
-    position:fixed!important;display:block!important;
-    top:auto!important;left:8px!important;right:8px!important;
-    bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
-    width:auto!important;height:auto!important;
-    max-height:calc(100dvh - 104px - env(safe-area-inset-bottom,0px))!important;
-    overflow-x:hidden!important;overflow-y:scroll!important;
-    overscroll-behavior-y:contain!important;
-    -webkit-overflow-scrolling:touch!important;
-    touch-action:pan-y!important;z-index:1245!important;
-  }
-  .radio-dock:not([hidden]):not(.is-minimized) .radio-topbar{position:sticky!important;top:0!important;z-index:5!important;}
-  .radio-dock:not([hidden]):not(.is-minimized) .radio-topbar button{touch-action:manipulation!important;}
-  html:not(.radio-player-open),body:not(.radio-player-open){touch-action:pan-y;}
-}
-
 /* PULSO mobile menu reliability fix */
 @media(max-width:920px){
   .site-header{overflow:visible;z-index:1000}
@@ -509,4 +489,18 @@ img{max-width:100%}
   .mobile-nav{display:none}
   .mobile-nav.open{display:flex;visibility:visible;opacity:1;pointer-events:auto}
   body.pulso-menu-open{overflow:hidden}
+}
+
+/* PULSO 6.0.9 — remove mobile scroll lock; keep the page as the scroll surface */
+@media(max-width:760px){
+  html{scroll-behavior:auto!important;scroll-padding-top:78px;}
+  html.radio-player-open,
+  body.radio-player-open{
+    touch-action:pan-y!important;
+    overscroll-behavior-y:auto!important;
+  }
+  .radio-dock:not([hidden]):not(.is-minimized){
+    touch-action:pan-y!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
 }
