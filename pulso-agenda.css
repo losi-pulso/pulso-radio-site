@@ -36,3 +36,34 @@
 .pa-cover-poster .pa-cover-shade{background:linear-gradient(180deg,rgba(0,0,0,.16),transparent 30%,rgba(0,0,0,.55))}
 .pa-cover-poster .pa-cover-caption{bottom:13px}
 @media(max-width:600px){.pa-cover-poster{height:340px}}
+
+
+/* PULSO 6.0.5 — agenda compacta com detalhes sob demanda */
+.pa-grid{align-items:start}
+.pa-card{display:block;align-self:start}
+.pa-card-summary{display:block;position:relative;list-style:none;cursor:pointer;outline:none}
+.pa-card-summary::-webkit-details-marker{display:none}
+.pa-card-summary:focus-visible{outline:2px solid #c9f477;outline-offset:3px;border-radius:15px}
+.pa-card-summary .pa-cover{height:126px}
+.pa-card-summary .pa-cover-poster{height:126px}
+.pa-card-summary .pa-cover-caption{bottom:10px;left:14px;right:14px;gap:3px}
+.pa-card-summary .pa-cover-caption strong{font-size:17px;line-height:1.15}
+.pa-card-peek{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 13px;background:linear-gradient(110deg,#121c14,#0c130e);border-top:1px solid rgba(201,244,119,.12)}
+.pa-card-peek>span:first-child{min-width:0}
+.pa-card-peek strong,.pa-card-peek small{display:block}
+.pa-card-peek strong{font:800 11px/1.35 'Space Grotesk',Arial,sans-serif;color:#d9ff91}
+.pa-card-peek small{margin-top:4px;font-size:9px;line-height:1.35;color:#9ba99a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.pa-expand-label{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;color:#d9ff91;font-size:8px;font-weight:900;letter-spacing:.09em}
+.pa-expand-label svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.pa-card[open] .pa-expand-label svg{transform:rotate(180deg)}
+.pa-card[open] .pa-card-summary .pa-cover{height:170px}
+.pa-card .pa-card-body{padding:13px 15px 15px}
+.pa-card .pa-card-body .pa-date{margin-top:0}
+.pa-actions button,.pa-actions a{font-size:8px;padding:8px 10px}
+@media(max-width:600px){
+ .pa-card-summary .pa-cover,.pa-card-summary .pa-cover-poster{height:116px}
+ .pa-card[open] .pa-card-summary .pa-cover{height:150px}
+ .pa-card-peek{padding:10px 12px}
+ .pa-card-peek small{max-width:190px}
+ .pa-expand-label{font-size:7px}
+}
