@@ -5,7 +5,39 @@
  const URL_API=window.URL||window.webkitURL;
  const photoCache=new Map();
  const normalizeArtist=s=>String(s||'').replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- function artistPhoto(name){const photos=window.PULSO_ARTIST_PHOTOS||{},n=normalizeArtist(name);const key=Object.keys(photos).find(k=>n.includes(normalizeArtist(k))||normalizeArtist(k).includes(n));if(!key)return null;const url=photos[key];if(!photoCache.has(url)){const img=new Image();img.crossOrigin='anonymous';img.decoding='async';img.referrerPolicy='no-referrer';img.src=url;photoCache.set(url,img);}return photoCache.get(url);}
+ const storyPhotoFallbacks=new Set();
+ async function fallbackStoryPhoto(name,img){
+   const key=normalizeArtist(name);if(!key||storyPhotoFallbacks.has(key))return;
+   storyPhotoFallbacks.add(key);
+   try{
+     const params=new URLSearchParams({action:'query',list:'search',srsearch:'"'+name+'" DJ',srlimit:'6',format:'json',origin:'*'});
+     const response=await fetch('https://en.wikipedia.org/w/api.php?'+params.toString(),{headers:{Accept:'application/json'}});
+     if(!response.ok)return;
+     const data=await response.json(),matches=data?.query?.search||[];
+     const title=matches.find(item=>normalizeArtist(item.title).includes(key)||key.includes(normalizeArtist(item.title)))?.title||matches[0]?.title;
+     if(!title)return;
+     const p=new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'640',titles:title,format:'json',origin:'*'});
+     const pageResponse=await fetch('https://en.wikipedia.org/w/api.php?'+p.toString(),{headers:{Accept:'application/json'}});
+     if(!pageResponse.ok)return;
+     const pageData=await pageResponse.json(),url=Object.values(pageData?.query?.pages||{})[0]?.thumbnail?.source;
+     if(!url||!/^https:\/\/upload\.wikimedia\.org\//i.test(url))return;
+     const cached=new Image();cached.crossOrigin='anonymous';cached.decoding='async';cached.src=url;photoCache.set(url,cached);
+     window.PULSO_ARTIST_PHOTOS=window.PULSO_ARTIST_PHOTOS||{};window.PULSO_ARTIST_PHOTOS[String(name).toLowerCase()]=url;
+     img.src=url;
+   }catch(error){console.info('PULSO Story: fallback de foto indisponível',error);}
+ }
+ function artistPhoto(name){
+   const photos=window.PULSO_ARTIST_PHOTOS||{},n=normalizeArtist(name);
+   const key=Object.keys(photos).find(k=>n===normalizeArtist(k)||n.includes(normalizeArtist(k))||normalizeArtist(k).includes(n));
+   if(!key)return null;
+   const url=photos[key];
+   if(!photoCache.has(url)){
+     const img=new Image();img.crossOrigin='anonymous';img.decoding='async';img.referrerPolicy='no-referrer';
+     img.onerror=()=>fallbackStoryPhoto(name,img);
+     img.src=url;photoCache.set(url,img);
+   }
+   return photoCache.get(url);
+ }
  Object.keys(window.PULSO_ARTIST_PHOTOS||{}).slice(0,36).forEach(name=>artistPhoto(name));
  let previewUrl=null,previewFile=null;
  let isBusy=false;
