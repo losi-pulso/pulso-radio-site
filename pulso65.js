@@ -45,7 +45,7 @@ function updateId(){
  if(!snap){panel.innerHTML='<span class="p65-kicker">PULSO ID</span><p>Seu perfil musical será formado conforme você ouvir no PULSO.</p>';return;}
  const top=snap.artists?.[0],mins=Math.floor((Number(snap.total)||0)/60),setCount=Number(snap.setsCount)||0,trackCount=(snap.tracks||[]).length;
  const name=top?.name||'Sua frequência está começando';
- panel.innerHTML='<div class="p65-id-copy"><span class="p65-kicker">PULSO ID / '+esc(snap.period==='all'?'ALL TIME':snap.period==='month'?'MONTHLY':'WEEKLY')+'</span><h3 id="p65IdentityTitle">SEU SOM. <em>SUA IDENTIDADE.</em></h3><p>Um retrato baseado no histórico real registrado pelo PULSO neste período.</p></div><div class="p65-id-stats"><div><small>ARTISTA #1</small><strong>'+esc(name)+'</strong></div><div><small>TEMPO OUVIDO</small><strong>'+mins+' min</strong></div><div><small>SETS</small><strong>'+setCount+'</strong></div><div><small>FAIXAS</small><strong>'+trackCount+'</strong></div></div><button type="button" class="p65-share-id" id="p65ShareId">COMPARTILHAR PULSO ID ↗</button>';
+ panel.innerHTML='<div class="p65-id-copy"><span class="p65-kicker">PULSO ID / '+esc(snap.period==='all'?'ALL TIME':snap.period==='month'?'MONTHLY':'WEEKLY')+'</span><h3 id="p65IdentityTitle">SEU SOM. <em>SUA IDENTIDADE.</em></h3><p>Um retrato baseado no histórico real registrado pelo PULSO neste período.</p></div><div class="p65-id-stats"><div><small>ARTISTA #1</small><strong>'+esc(name)+'</strong></div><div><small>TEMPO OUVIDO</small><strong>'+mins+' min</strong></div><div><small>SETS</small><strong>'+setCount+'</strong></div><div><small>FAIXAS NO RANKING</small><strong>'+trackCount+'</strong></div></div><button type="button" class="p65-share-id" id="p65ShareId">COMPARTILHAR PULSO ID ↗</button>';
  $('#p65ShareId',panel)?.addEventListener('click',async()=>{
   const text='Meu PULSO ID — '+name+' é meu artista #1. '+mins+' minutos de música, '+setCount+' sets ouvidos. PULSO RADIO × LØSI.';
   try{if(navigator.share){await navigator.share({title:'Meu PULSO ID',text,url:location.origin});return;}}catch(e){if(e?.name==='AbortError')return;}
@@ -58,6 +58,9 @@ function boot(){
  document.addEventListener('click',ev=>{if(ev.target.closest('[data-capsule-period]'))setTimeout(updateId,0);});
  window.addEventListener('storage',ev=>{if(ev.key==='pulso_capsula_v1')setTimeout(updateId,0);});
  document.addEventListener('pulso:festival-catalog-updated',refresh);
+ const metrics=$('.capsule-metrics');
+ if(metrics&&'MutationObserver'in window){const observer=new MutationObserver(()=>updateId());observer.observe(metrics,{subtree:true,childList:true,characterData:true});}
+ document.addEventListener('DOMContentLoaded',()=>setTimeout(updateId,60),{once:true});
  window.PULSO65={refresh,version:'6.5.0'};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
