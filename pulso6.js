@@ -4,9 +4,9 @@
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const ORDER=[
- '.pulso-artist-ribbon',
  '#desert',
  '#p54Catalog',
+ '.pulso-artist-ribbon',
  '#pulsoAgenda',
  '#p54SignatureSection',
  '#pulso5',

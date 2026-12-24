@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <meta name="description" content="PULSO RADIO × LØSI — descubra sets, DJs, festivais, playlists e música eletrônica. Ouça, salve seus favoritos e compartilhe sua Cápsula Sonora.">
-  <title>PULSO RADIO × LØSI — PULSO 6.0</title>
+  <title>PULSO RADIO × LØSI — PULSO 6.5</title>
   <link rel="canonical" href="https://pulso-radio-site.pages.dev/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="mobile-menu.css?v=2.0-root-fix">
   <link rel="stylesheet" href="pulso-moments.css?v=1.3-svg-hero-play">
   <link rel="stylesheet" href="pulso6.css?v=6.0.0-foundation">
+  <link rel="stylesheet" href="pulso65.css?v=6.5.0-discover-id">
   <link rel="stylesheet" href="pulso6-home.css?v=6.0.1-home-architecture">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="config.js"></script>
@@ -65,8 +66,11 @@
   <link rel="stylesheet" href="pulso-jump.css?v=1.4.1-menu-bottom-fix">
   <script defer src="pulso-jump.js?v=1.4-youtube-shared-link"></script>
   <script defer src="pulso6.js?v=6.0.2-home-sequence"></script>
+  <script defer src="pulso65.js?v=6.5.0-discover-id"></script>
     <script defer src="pulso-pwa-update.js?v=6.0.10-no-auto-reload"></script>
-  </head>
+    <link rel="stylesheet" href="pulso65-experience.css?v=6.5.7-surreal-cover">
+  <script defer src="pulso65-experience.js?v=6.5.7-surreal-cover"></script>
+</head>
 <body>
   <a class="skip-link" href="#explorar">Pular para o conteúdo</a>
   <div class="noise" aria-hidden="true"></div>
@@ -201,10 +205,13 @@
 </section>
     <section id="p54Catalog" class="p54-section container" aria-labelledby="p54CatalogTitle">
       <div class="p54-over"><span>EXPEDIÇÃO SONORA · YOUTUBE OFICIAL</span><strong>EXPLORE AS FREQUÊNCIAS</strong></div>
-      <div class="p54-photo-rail" aria-label="Atmosfera dos grandes festivais">
-        <a class="p54-photo-card p54-photo-burning" href="#p54Catalog" data-p54-event-link="Burning Man"><span>DESERTO · ARTE · LIBERDADE</span><strong>BURNING MAN</strong><i>EXPLORAR SETS ↗</i></a>
-        <a class="p54-photo-card p54-photo-tomorrowland" href="#p54Catalog" data-p54-event-link="Tomorrowland"><span>UM MUNDO DE MÚSICA</span><strong>TOMORROWLAND</strong><i>EXPLORAR SETS ↗</i></a>
-        <a class="p54-photo-card p54-photo-artcar" href="#p54Catalog" data-p54-event-link="DNA Art Car"><span>PISTA SEM LIMITES</span><strong>ART CAR CULTURE</strong><i>EXPLORAR SETS ↗</i></a>
+      <div class="p54-photo-rail" aria-label="Arquivo visual dos festivais e clubs">
+        <a class="p54-photo-card p54-photo-greenvalley" href="#p54Catalog" data-p54-event-link="Green Valley"><span>BRASIL · CAMBORIÚ / SC</span><strong>GREEN VALLEY</strong><i>EXPLORAR SETS ↗</i></a>
+        <a class="p54-photo-card p54-photo-surreal" href="#p54Catalog" data-p54-event-link="Surreal Park"><span>BRASIL · CAMBORIÚ / SC</span><strong>SURREAL PARK</strong><i>EXPLORAR SETS ↗</i></a>
+        <a class="p54-photo-card p54-photo-warung" href="#p54Catalog" data-p54-event-link="Warung"><span>BRASIL · PRAIA BRAVA / SC</span><strong>WARUNG</strong><i>EXPLORAR SETS ↗</i></a>
+        <a class="p54-photo-card p54-photo-tomorrowland" href="#p54Catalog" data-p54-event-link="Tomorrowland"><span>BÉLGICA · BOOM</span><strong>TOMORROWLAND</strong><i>EXPLORAR SETS ↗</i></a>
+        <a class="p54-photo-card p54-photo-burning" href="#p54Catalog" data-p54-event-link="Burning Man"><span>NEVADA · BLACK ROCK CITY</span><strong>BURNING MAN</strong><i>EXPLORAR SETS ↗</i></a>
+        <a class="p54-photo-card p54-photo-artcar" href="#p54Catalog" data-p54-event-link="DNA Art Car"><span>DESERTO · ARTE EM MOVIMENTO</span><strong>DNA / ART CAR CULTURE</strong><i>EXPLORAR SETS ↗</i></a>
       </div>
       <div class="p54-heading"><div><span class="p54-eyebrow">FESTIVAL ARCHIVE / PULSO CURADORIA</span><h2 id="p54CatalogTitle">OS GRANDES <em>SESSIONS.</em></h2><p>Seleção de apresentações publicadas no YouTube por canais dos DJs, festivais e art cars. Toque para assistir no player flutuante e continue navegando no PULSO.</p></div><span class="p54-livebadge">● CURADORIA ATUALIZADA</span></div>
       <div class="p54-eventnav" role="group" aria-label="Selecionar evento"><button aria-pressed="true" data-p54-event="Todos">✳ TODOS OS SETS</button><button data-p54-event="Tomorrowland">✦ TOMORROWLAND</button><button type="button" data-p54-event="Time Warp">◉ TIME WARP</button><button data-p54-event="DNA Art Car">✈ DNA ART CAR</button><button data-p54-event="Burning Man">✺ BURNING MAN</button><button data-p54-event="Green Valley">◈ GREEN VALLEY</button><button data-p54-event="Warung">◉ WARUNG</button><button data-p54-event="Circoloco">◉ CIRCOLOCO</button><button data-p54-event="Ibiza">✦ IBIZA</button><button data-p54-event="Só Track Boa">⚡ SÓ TRACK BOA</button><button type="button" data-p54-event="Nostalgia">◉ NOSTALGIA</button><button type="button" data-p54-event="Surreal Park">◉ SURREAL PARK</button><button data-p54-event="Sets especiais">✧ SETS ESPECIAIS</button></div>
