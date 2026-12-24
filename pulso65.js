@@ -30,7 +30,7 @@ function installDiscover(){
   const event=ev.target.closest('[data-p65-event]');
   if(!genre&&!event)return;
   const button=genre?$$('[data-p54-genre]').find(b=>norm(b.dataset.p54Genre)===norm(genre.dataset.p65Genre)):$$('[data-p54-event]').find(b=>norm(b.dataset.p54Event)===norm(event.dataset.p65Event));
-  if(button){button.click();$('#p54ExpandCatalog')?.click();$('#p54Catalog')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+  if(button){button.click();$('#p54Catalog')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
  });
 }
 function capsuleSnapshot(){try{return window.PULSO_CAPSULE?.getSnapshot?.()||null}catch{return null}}
