@@ -1,0 +1,53 @@
+/* PULSO 6.0 — homepage information architecture */
+.p6-quick-access{position:relative;z-index:1;margin:0 auto clamp(34px,5vw,68px);padding:clamp(20px,3vw,30px);border:1px solid rgba(201,244,119,.16);border-radius:22px;background:linear-gradient(125deg,rgba(21,32,22,.92),rgba(10,15,11,.9));box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.p6-quick-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.p6-quick-head>div>span{font-size:9px;font-weight:900;letter-spacing:.2em;color:#c9f477}
+.p6-quick-head h2{margin:8px 0 0;font:700 clamp(22px,3vw,34px)/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.05em;color:#f1f5ec}
+.p6-quick-head h2 em{font-style:normal;color:#c9f477}
+.p6-quick-head>p{margin:0;color:#9ba99a;font-size:12px}
+.p6-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.p6-quick-card{position:relative;display:flex;min-height:142px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:7px;overflow:hidden;padding:17px;border:1px solid rgba(255,255,255,.075);border-radius:15px;background:linear-gradient(145deg,#19251b,#0c130e);color:#f1f5ec;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.p6-quick-card:before{content:"";position:absolute;width:130px;height:130px;right:-56px;top:-66px;border-radius:50%;background:rgba(201,244,119,.09);filter:blur(1px);transition:transform .3s ease}
+.p6-quick-card:hover{transform:translateY(-3px);border-color:rgba(201,244,119,.42);background:linear-gradient(145deg,#1d2d20,#101810)}
+.p6-quick-card:hover:before{transform:scale(1.35)}
+.p6-quick-mark{position:absolute;top:14px;left:16px;color:rgba(201,244,119,.55);font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.1em}
+.p6-quick-eyebrow{font-size:8px;font-weight:900;letter-spacing:.16em;color:#a9bf91}
+.p6-quick-card strong{font:700 17px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
+.p6-quick-card small{max-width:92%;font-size:10px;line-height:1.5;color:#9ba99a}
+.p6-quick-arrow{position:absolute;right:15px;bottom:16px;color:#c9f477;font-size:17px}
+#inicio>.hero{order:-1}
+#inicio>section{scroll-margin-top:100px}
+.main-nav a.active,.mobile-nav a.active{color:#d9ff91}
+@media(max-width:850px){.p6-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p6-quick-head{align-items:flex-start;flex-direction:column;gap:7px}}
+@media(max-width:480px){.p6-quick-access{padding:16px;border-radius:18px}.p6-quick-grid{gap:8px}.p6-quick-card{min-height:132px;padding:13px}.p6-quick-card strong{font-size:15px}.p6-quick-card small{font-size:9px}.p6-quick-head h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.p6-quick-card,.p6-quick-card:before{transition:none}}
+/* Admin health center and agenda inherit the same premium system */
+#pulsoInsightsDialog.pulso-insights-dialog{background:linear-gradient(145deg,#111a13,#080d09)!important;color:#f1f5ec!important;border:1px solid rgba(201,244,119,.28)!important;border-radius:22px!important;box-shadow:0 30px 100px #000b!important;padding:clamp(16px,2.5vw,28px)!important}
+#pulsoInsightsDialog .pi-head{padding-bottom:15px;border-bottom:1px solid rgba(201,244,119,.14)}
+#pulsoInsightsDialog .pi-head h2{font:700 clamp(22px,3vw,30px)/1 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.04em;color:#f1f5ec}
+#pulsoInsightsDialog .pi-head small{color:#c9f477!important;letter-spacing:.16em}
+#pulsoInsightsDialog .pi-head button,#pulsoInsightsDialog .pi-tabs button,#pulsoInsightsDialog .pi-action{border:1px solid rgba(201,244,119,.22)!important;border-radius:999px!important;background:#172219!important;color:#dce8d5!important;padding:10px 15px!important}
+#pulsoInsightsDialog .pi-tabs button[aria-pressed="true"],#pulsoInsightsDialog .pi-tabs button.active{background:rgba(201,244,119,.14)!important;border-color:rgba(201,244,119,.55)!important;color:#d9ff91!important}
+#pulsoInsightsDialog .pi-stat{background:linear-gradient(145deg,#1a281c,#101711)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:15px!important}
+#pulsoInsightsDialog .pi-stat strong{color:#c9f477!important}
+#pulsoInsightsDialog .pi-table th{color:#d9ff91!important}
+#pulsoInsightsDialog .pi-table td,#pulsoInsightsDialog .pi-table th{border-bottom-color:rgba(255,255,255,.09)!important}
+#pulsoInsightsDialog .pi-offline-row{background:#172219!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:12px!important}
+#pulsoAgenda.pulso-agenda{margin-top:clamp(34px,5vw,68px);padding:clamp(20px,3vw,34px);border:1px solid rgba(201,244,119,.16);border-radius:24px;background:linear-gradient(145deg,rgba(18,28,20,.85),rgba(8,12,9,.9));box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#pulsoAgenda .pa-heading h2{font:700 clamp(30px,4vw,46px)/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.055em}
+#pulsoAgenda .pa-heading h2 em{color:#c9f477}
+#pulsoAgenda .pa-card{border:1px solid rgba(255,255,255,.08);border-radius:16px;background:linear-gradient(145deg,#18241a,#0d140f);transition:transform .2s,border-color .2s}
+#pulsoAgenda .pa-card:hover{transform:translateY(-3px);border-color:rgba(201,244,119,.4)}
+#pulsoAgenda .pa-card button,#pulsoAgenda .pa-card a{border-radius:999px}
+#pulsoAgenda .pa-date{color:#d9ff91}
+@media(max-width:600px){#pulsoInsightsDialog.pulso-insights-dialog{inset:2vh 2vw;width:96%;max-height:96vh}#pulsoAgenda.pulso-agenda{padding:17px;border-radius:18px}}
+
+/* Mobile navigation: tactile, high-contrast and safe-area aware */
+@media(max-width:920px){
+ #mobileNav{padding:12px 16px calc(18px + env(safe-area-inset-bottom));gap:5px;background:rgba(8,13,9,.98)!important;border-top:1px solid rgba(201,244,119,.18);border-bottom:1px solid rgba(201,244,119,.18);box-shadow:0 24px 50px rgba(0,0,0,.48);backdrop-filter:blur(24px)}
+ #mobileNav>a,#mobileNav>button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:11px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#dce6d7;font:600 13px 'DM Sans',Arial,sans-serif;text-align:left;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
+ #mobileNav>a:hover,#mobileNav>button:hover,#mobileNav>a.active{background:rgba(201,244,119,.09);border-color:rgba(201,244,119,.18);color:#d9ff91}
+ #mobileNav .pulso-gadget-menu{color:#c9f477}
+ #menuToggle{width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(201,244,119,.25);border-radius:12px;background:rgba(201,244,119,.07)}
+ #menuToggle span{width:17px;height:2px;border-radius:99px;background:#d9ff91}
+}

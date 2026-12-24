@@ -70,3 +70,34 @@
  #pulsoCapsuleArtistSets{padding-left:8px!important}
  #pulsoCapsuleArtistSets .capsule-artist-detail-head{align-items:flex-start!important;flex-direction:column!important}
 }
+/* PULSO 6.0 — retratos dos DJs no ranking da Cápsula */
+#pulsoCapsuleArtists>button.capsule-artist-link{
+ grid-template-columns:34px 46px minmax(0,1fr) auto!important;
+ min-height:72px!important;gap:11px!important
+}
+#pulsoCapsuleArtists .capsule-avatar{
+ display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+ overflow:hidden!important;border-radius:50%!important;flex:0 0 44px!important;
+ border:1px solid rgba(199,237,131,.55)!important;
+ background:radial-gradient(circle at 30% 25%,#46654b,#17251b 72%)!important;
+ box-shadow:0 0 0 3px rgba(199,237,131,.07),0 5px 15px #0006!important
+}
+#pulsoCapsuleArtists .capsule-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+#pulsoCapsuleArtists .capsule-avatar b{color:#d7ff9b!important;font:800 13px 'Space Grotesk',sans-serif!important}
+#pulsoCapsuleArtists>button:first-child .capsule-avatar{border-color:#d8ff9b!important;box-shadow:0 0 0 3px #c7ed8326,0 0 22px #c7ed8333!important}
+@media(max-width:680px){
+ #pulsoCapsuleArtists>button.capsule-artist-link{grid-template-columns:30px 40px minmax(0,1fr) auto!important;min-height:65px!important;gap:8px!important}
+ #pulsoCapsuleArtists .capsule-avatar{width:38px!important;height:38px!important;flex-basis:38px!important}
+}
+
+#pulsoCapsuleAnimated{
+ border-color:rgba(199,237,131,.42)!important;color:#d6ff9b!important;
+ background:linear-gradient(115deg,rgba(121,177,85,.17),rgba(17,31,22,.82))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.04),0 0 22px rgba(166,238,122,.08)!important
+}
+#pulsoCapsuleAnimated:hover{border-color:#d7ff9b!important;background:linear-gradient(115deg,rgba(121,177,85,.28),rgba(17,31,22,.92))!important;transform:translateY(-1px)}
+#pulsoCapsuleArtists>button:first-child{position:relative!important;overflow:hidden!important}
+#pulsoCapsuleArtists>button:first-child:after{
+ content:"LÍDER";position:absolute;top:4px;right:8px;padding:3px 6px;
+ border-radius:99px;background:#c7ed83;color:#102014;font:900 7px/1 'Space Grotesk',sans-serif;letter-spacing:.12em
+}

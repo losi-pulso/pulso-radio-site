@@ -1673,8 +1673,10 @@
     $('appAccountButton')?.addEventListener('click',authDialog);
     wireRadioEvents();
     $('year').textContent=new Date().getFullYear();
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&connected)refreshPosts(true);});
-    if(connected)window.setInterval(()=>{if(!document.hidden)refreshPosts(true);},60000);
+    // Não recarregar o feed automaticamente ao voltar para a aba nem por polling.
+    // Isso evita saltos/atualizações inesperadas em celulares; o feed atualiza no login,
+    // após ações do usuário e pelo botão manual "Atualizar".
+
   }
   async function init() {
     registerAudioWorker().catch(()=>{});
