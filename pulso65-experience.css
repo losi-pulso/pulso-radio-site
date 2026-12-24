@@ -1,0 +1,96 @@
+/* PULSO 6.5.1 — visible cinematic redesign layer
+   Visual-only overrides. Existing content, playback and user data remain intact. */
+:root{--p65-bg:#060907;--p65-panel:#0d1510;--p65-line:rgba(207,255,126,.2);--p65-lime:#d5ff78}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(116,155,75,.11),transparent 38rem),linear-gradient(180deg,#070b08,#050806 72%,#080d09)}
+.site-header{height:76px;background:rgba(5,9,6,.88);border-bottom-color:rgba(213,255,120,.18);backdrop-filter:blur(24px) saturate(150%)}
+.brand{font-size:29px;letter-spacing:-.075em}
+.brand-dot{color:var(--p65-lime)}
+.header-publish{box-shadow:0 8px 30px rgba(193,241,102,.2)}
+/* Opening chapter: Além do Amanhecer */
+#desert.p54-desert{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(510px,58vw,730px);margin:18px auto 30px;border:1px solid rgba(213,255,120,.23);border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 74% 42%,rgba(146,184,93,.23),transparent 34%),radial-gradient(ellipse at 85% 100%,rgba(71,120,66,.18),transparent 40%),linear-gradient(110deg,#090e0a 0%,#101b12 49%,#080d09 100%);box-shadow:0 34px 100px rgba(0,0,0,.45)}
+#desert .p54-desert-art{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(90deg,rgba(5,9,6,.97) 0%,rgba(5,9,6,.72) 44%,rgba(5,9,6,.12) 100%)}
+#desert .p54-desert-art:before{content:"";position:absolute;width:min(58vw,690px);aspect-ratio:1;right:4%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(217,255,139,.08) 0 17%,transparent 17.3% 24%,rgba(211,255,129,.17) 24.2% 24.5%,transparent 24.8% 38%,rgba(211,255,129,.11) 38.2% 38.5%,transparent 38.8% 49%,rgba(211,255,129,.08) 49.2% 49.5%,transparent 49.8%),repeating-conic-gradient(from 5deg,rgba(205,255,126,.14) 0deg 1deg,transparent 1deg 12deg);filter:drop-shadow(0 0 45px rgba(201,255,106,.18));animation:p65Orbit 42s linear infinite}
+#desert .p54-desert-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070b08 0%,transparent 30%,transparent 75%,rgba(4,7,5,.28)),linear-gradient(90deg,#070b08 0%,transparent 78%)}
+#desert .p54-desert-dust{position:absolute;inset:0;background-image:radial-gradient(rgba(227,255,188,.6) .7px,transparent .9px);background-size:37px 37px;opacity:.14;mask-image:linear-gradient(90deg,transparent,#000)}
+#desert .p54-laser{opacity:.42;filter:blur(1px)}
+#desert .p54-desert-content{width:min(760px,72%);padding:clamp(32px,6vw,82px) clamp(24px,5vw,70px);position:relative;z-index:2}
+#desert .p54-kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid rgba(213,255,120,.28);border-radius:99px;background:rgba(7,12,8,.52);color:#d7ff91;font-size:9px;letter-spacing:.2em;backdrop-filter:blur(10px)}
+#desert h1{max-width:760px;margin:28px 0 20px;font:700 clamp(54px,8vw,112px)/.88 'Space Grotesk',sans-serif;letter-spacing:-.085em;white-space:normal;text-wrap:balance}
+#desert h1 span{display:block;color:#d5ff78;text-shadow:0 0 42px rgba(213,255,120,.15)}
+#desert .p54-desert-content>p{max-width:510px;color:#c0cbb9;font-size:clamp(14px,1.3vw,17px);line-height:1.8}
+#desert .p54-desert-actions{gap:11px;margin-top:28px}
+#desert .p54-desert-actions button{min-height:50px;padding:0 22px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.1em}
+#desert .p54-desert-actions button:first-child{background:linear-gradient(135deg,#e3ff9d,#bce96a);color:#10170b;box-shadow:0 12px 32px rgba(190,235,105,.18)}
+#desert .p54-desert-actions button:last-child{border:1px solid rgba(213,255,120,.32);background:rgba(9,15,10,.58);color:#e8f4df}
+#desert .p54-desert-meter{margin-top:42px;max-width:330px;opacity:.7}
+#desert .p54-location-wrap{position:absolute;right:clamp(18px,3vw,36px);bottom:25px;left:clamp(18px,3vw,36px);z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#desert .p54-desert-coordinate{font-size:8px;letter-spacing:.19em;color:#a9b99e}
+#desert .p54-location-btn{border-color:rgba(213,255,120,.25);border-radius:99px;background:rgba(5,10,6,.6);font-size:8px;letter-spacing:.12em}
+/* Festival archive becomes the second strong chapter */
+#p54Catalog.p54-section{margin-top:0;padding:clamp(20px,3vw,38px);border-radius:28px;border:1px solid rgba(213,255,120,.19);background:radial-gradient(ellipse at 95% 0%,rgba(159,198,91,.1),transparent 36%),linear-gradient(145deg,#101912,#080d09);box-shadow:0 25px 80px rgba(0,0,0,.28)}
+#p54Catalog .p54-photo-rail{gap:12px;margin:20px 0 36px}
+#p54Catalog .p54-photo-card{min-height:clamp(150px,19vw,240px);border:1px solid rgba(255,255,255,.13);border-radius:18px;box-shadow:0 15px 40px #0005;transition:transform .3s,border-color .3s}
+#p54Catalog .p54-photo-card:hover{transform:translateY(-5px);border-color:rgba(213,255,120,.48)}
+#p54Catalog .p54-heading{align-items:end;margin-bottom:22px}
+#p54Catalog .p54-heading h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.07em}
+#p54Catalog .p54-heading h2 em{color:var(--p65-lime)}
+#p54Catalog .p54-card{border-radius:18px;border-color:rgba(255,255,255,.09);background:linear-gradient(155deg,#17231a,#0a100c);box-shadow:0 15px 38px #0005}
+#p54Catalog .p54-card-art{aspect-ratio:16/10}
+#p54Catalog .p54-card:hover{transform:translateY(-5px);border-color:rgba(213,255,120,.4)}
+/* A cleaner, more editorial rhythm throughout the platform */
+#pulsoAgenda,#pulso5,#explorar,#pulsoCapsule,#losiOriginals,#pulsoCommunitySets,#pulsoMoments{scroll-margin-top:94px}
+#pulsoAgenda.pulso-agenda,#pulsoCapsule .capsule-card,#pulso5.p5-shell,#explorar.feed-section,#losiOriginals{border-radius:26px}
+#pulso5 .p5-shell-intro h2{font-size:clamp(30px,4.2vw,54px);letter-spacing:-.07em}
+#pulso5 .p5-hero{min-height:390px;border-radius:24px;border-color:rgba(213,255,120,.25);background:radial-gradient(ellipse at 88% 10%,rgba(175,216,101,.2),transparent 42%),linear-gradient(120deg,#142018,#080d09 75%);box-shadow:0 25px 70px #0005}
+#pulso5 .p5-hero-left h2{font-size:clamp(40px,5.7vw,76px);letter-spacing:-.075em}
+#pulso5 .p5-hero-feature{background:linear-gradient(90deg,rgba(5,10,6,.05),rgba(5,10,6,.78))}
+#explorar.feed-section{padding:clamp(20px,3vw,38px);border:1px solid rgba(213,255,120,.16);background:linear-gradient(145deg,rgba(16,25,18,.88),rgba(7,11,8,.9))}
+#pulsoCapsule .capsule-card{border-color:rgba(213,255,120,.22);background:radial-gradient(ellipse at 0% 0%,rgba(213,255,120,.1),transparent 38%),linear-gradient(145deg,#111b13,#080d09)}
+#losiOriginals{box-shadow:0 25px 75px rgba(0,0,0,.32)!important}
+#pulsoAgenda .pa-card{overflow:hidden}
+#pulsoAgenda .pa-card-summary .pa-cover{height:clamp(140px,17vw,190px)}
+/* Floating radio: more premium, compact, tactile */
+.radio-dock{width:min(410px,calc(100vw - 28px));right:14px;bottom:14px;border:1px solid rgba(213,255,120,.35);border-radius:22px;background:rgba(8,14,9,.96);box-shadow:0 28px 90px rgba(0,0,0,.7),0 0 42px rgba(190,235,105,.08);backdrop-filter:blur(24px)}
+.radio-dock:before{height:2px;background:linear-gradient(90deg,transparent,#d5ff78 35%,#d5ff78 65%,transparent)}
+.radio-topbar{padding:13px 16px;background:linear-gradient(110deg,#1a281b,#0d150f);border-bottom-color:rgba(213,255,120,.14)}
+.radio-current{padding:16px 17px 12px}
+.radio-cover{width:70px;height:70px;border-color:rgba(213,255,120,.4);box-shadow:0 0 28px rgba(213,255,120,.08)}
+.radio-controls button{width:40px;height:40px;border-radius:50%;border-color:rgba(213,255,120,.24);background:#18251a}
+.radio-controls button:hover{border-color:#d5ff78;background:#24351f}
+.radio-controls button.primary,.radio-controls button#radioPlay{background:#d5ff78;color:#10170b}
+.radio-dock button{transition:transform .18s,border-color .18s,background .18s}
+.radio-dock button:active{transform:scale(.96)}
+/* PULSO identity / discover polish */
+.p65-discover{border-radius:23px;background:radial-gradient(ellipse at 90% 0%,rgba(213,255,120,.12),transparent 38%),linear-gradient(145deg,#121d15,#080e0a);box-shadow:0 20px 60px #0004}
+.p65-genre-card{min-height:145px;border-radius:17px;background:linear-gradient(145deg,#1a291d,#0c130e)}
+.p65-genre-card strong{font-size:13px}
+.p65-identity{border-radius:19px;background:linear-gradient(110deg,rgba(213,255,120,.11),rgba(12,19,14,.94) 52%);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+@keyframes p65Orbit{to{transform:translateY(-50%) rotate(360deg)}}
+@media(max-width:760px){
+ .site-header{height:68px}
+ #desert.p54-desert{min-height:590px;margin:12px auto 20px;border-radius:21px;align-items:flex-start}
+ #desert .p54-desert-art{background:linear-gradient(180deg,rgba(5,9,6,.56),rgba(5,9,6,.82) 58%,#070b08 100%)}
+ #desert .p54-desert-art:before{width:105vw;right:-36%;top:37%;opacity:.8}
+ #desert .p54-desert-content{width:100%;padding:52px 22px 110px}
+ #desert h1{font-size:clamp(53px,14vw,82px);margin:24px 0 17px}
+ #desert .p54-desert-content>p{font-size:14px;max-width:410px}
+ #desert .p54-desert-actions{display:grid;grid-template-columns:1fr;max-width:320px}
+ #desert .p54-desert-actions button{justify-content:center;min-height:48px}
+ #desert .p54-location-wrap{bottom:13px;align-items:flex-start;flex-direction:column}
+ #desert .p54-location-btn{min-height:35px}
+ #p54Catalog.p54-section{padding:16px;border-radius:20px}
+ #p54Catalog .p54-photo-rail{grid-template-columns:1fr;gap:9px}
+ #p54Catalog .p54-photo-card{min-height:138px}
+ #p54Catalog .p54-heading{display:block}
+ #p54Catalog .p54-livebadge{display:inline-flex;margin-top:12px}
+ #pulso5 .p5-hero{grid-template-columns:1fr;min-height:0}
+ #pulso5 .p5-hero-left{padding:28px 22px}
+ #pulso5 .p5-hero-feature{min-height:250px;padding:25px}
+ .radio-dock{right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100vw - 16px);border-radius:18px}
+ .radio-current{gap:11px;padding:13px}
+ .radio-cover{width:58px;height:58px}
+ .radio-track-info strong{font-size:14px}
+ .p65-genre-card{min-height:128px}
+}
+@media(prefers-reduced-motion:reduce){#desert .p54-desert-art:before{animation:none}}
