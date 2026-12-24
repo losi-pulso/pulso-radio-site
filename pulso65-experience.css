@@ -175,3 +175,25 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(116,155,75,.11),transpare
  .p6-quick-card{min-height:145px!important}
 }
 @media(prefers-reduced-motion:reduce){.p651-sun,.p651-ring,.p651-orbit-dot,.p651-signal i,#desert .p54-desert-meter span{animation:none!important}}
+
+
+/* 6.5.4 — festival archive with real photographic covers */
+#p54Catalog .p54-photo-burning{
+  background-image:linear-gradient(180deg,rgba(3,7,4,.02) 8%,rgba(3,7,4,.12) 40%,rgba(3,7,4,.94) 100%),url("https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/56e2a94813615.57e5a3a9b23e9.png")!important;
+  background-size:cover!important;background-position:center 43%!important;
+}
+#p54Catalog .p54-photo-tomorrowland{
+  background-image:linear-gradient(180deg,rgba(3,7,4,.02) 8%,rgba(3,7,4,.12) 40%,rgba(3,7,4,.94) 100%),url("https://cdn.uc.assets.prezly.com/33935bf1-57e4-4695-b6a8-195ff8baf359/260717_223921_100579_tml_delio.jpg")!important;
+  background-size:cover!important;background-position:center 43%!important;
+}
+#p54Catalog .p54-photo-artcar{
+  background-image:linear-gradient(180deg,rgba(3,7,4,.02) 8%,rgba(3,7,4,.12) 40%,rgba(3,7,4,.94) 100%),url("https://assets.sfstandard.com/image/994911177489/image_c5ndu2qgqt2knfa5judai1pj06")!important;
+  background-size:cover!important;background-position:center 42%!important;
+}
+#p54Catalog .p54-photo-card{background-repeat:no-repeat!important;overflow:hidden}
+#p54Catalog .p54-photo-card:after{background:linear-gradient(0deg,rgba(2,6,3,.86),rgba(2,6,3,.04) 72%)!important}
+@media(max-width:700px){
+ #p54Catalog .p54-photo-rail{grid-template-columns:1fr 1fr!important}
+ #p54Catalog .p54-photo-burning{grid-column:1/-1!important}
+ #p54Catalog .p54-photo-card{background-position:center!important}
+}
