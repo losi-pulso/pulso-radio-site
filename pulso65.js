@@ -33,7 +33,6 @@ function installDiscover(){
   if(button){button.click();$('#p54Catalog')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
  });
 }
-function capsuleSnapshot(){try{return window.PULSO_CAPSULE?.getSnapshot?.()||null}catch{return null}}
 function updateId(){
  const capsule=$('#pulsoCapsule');if(!capsule)return;
  let panel=$('#p65Identity');
@@ -41,13 +40,17 @@ function updateId(){
   panel=document.createElement('section');panel.id='p65Identity';panel.className='p65-identity';panel.setAttribute('aria-labelledby','p65IdentityTitle');
   const metrics=$('.capsule-metrics',capsule);if(!metrics)return;metrics.insertAdjacentElement('afterend',panel);
  }
- const snap=capsuleSnapshot();
- if(!snap){panel.innerHTML='<span class="p65-kicker">PULSO ID</span><p>Seu perfil musical será formado conforme você ouvir no PULSO.</p>';return;}
- const top=snap.artists?.[0],mins=Math.floor((Number(snap.total)||0)/60),setCount=Number(snap.setsCount)||0,trackCount=(snap.tracks||[]).length;
- const name=top?.name||'Sua frequência está começando';
- panel.innerHTML='<div class="p65-id-copy"><span class="p65-kicker">PULSO ID / '+esc(snap.period==='all'?'ALL TIME':snap.period==='month'?'MONTHLY':'WEEKLY')+'</span><h3 id="p65IdentityTitle">SEU SOM. <em>SUA IDENTIDADE.</em></h3><p>Um retrato baseado no histórico real registrado pelo PULSO neste período.</p></div><div class="p65-id-stats"><div><small>ARTISTA #1</small><strong>'+esc(name)+'</strong></div><div><small>TEMPO OUVIDO</small><strong>'+mins+' min</strong></div><div><small>SETS</small><strong>'+setCount+'</strong></div><div><small>FAIXAS NO RANKING</small><strong>'+trackCount+'</strong></div></div><button type="button" class="p65-share-id" id="p65ShareId">COMPARTILHAR PULSO ID ↗</button>';
+ const minutes=Number($('#pulsoCapsuleMinutes')?.textContent||0);
+ const setCount=Number($('#pulsoCapsuleSetsCount')?.textContent||0);
+ const artistNode=$('#pulsoCapsuleArtists .capsule-artist-link .capsule-list-name');
+ const name=artistNode?.childNodes?.[0]?.textContent?.trim()||'Sua frequência está começando';
+ const activePeriod=$('[data-capsule-period][aria-pressed="true"]')?.textContent?.trim()||'ESTA SEMANA';
+ const trackCount=$$('#pulsoCapsuleTracks .capsule-list-item').length;
+ const hasHistory=minutes>0||setCount>0;
+ if(!hasHistory){panel.innerHTML='<div class="p65-id-copy"><span class="p65-kicker">PULSO ID</span><h3 id="p65IdentityTitle">SUA FREQUÊNCIA <em>COMEÇA AQUI.</em></h3><p>Assim que você ouvir sets no PULSO, seu perfil musical aparecerá neste espaço.</p></div>';return;}
+ panel.innerHTML='<div class="p65-id-copy"><span class="p65-kicker">PULSO ID / '+esc(activePeriod)+'</span><h3 id="p65IdentityTitle">SEU SOM. <em>SUA IDENTIDADE.</em></h3><p>Um retrato baseado no histórico real registrado pelo PULSO neste período.</p></div><div class="p65-id-stats"><div><small>ARTISTA #1</small><strong>'+esc(name)+'</strong></div><div><small>TEMPO OUVIDO</small><strong>'+minutes+' min</strong></div><div><small>SETS</small><strong>'+setCount+'</strong></div><div><small>FAIXAS NO RANKING</small><strong>'+trackCount+'</strong></div></div><button type="button" class="p65-share-id" id="p65ShareId">COMPARTILHAR PULSO ID ↗</button>';
  $('#p65ShareId',panel)?.addEventListener('click',async()=>{
-  const text='Meu PULSO ID — '+name+' é meu artista #1. '+mins+' minutos de música, '+setCount+' sets ouvidos. PULSO RADIO × LØSI.';
+  const text='Meu PULSO ID — '+name+' é meu artista #1. '+minutes+' minutos de música, '+setCount+' sets ouvidos. PULSO RADIO × LØSI.';
   try{if(navigator.share){await navigator.share({title:'Meu PULSO ID',text,url:location.origin});return;}}catch(e){if(e?.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(text);const b=$('#p65ShareId');if(b)b.textContent='COPIADO ✓';}catch{const b=$('#p65ShareId');if(b)b.textContent='COMPARTILHAMENTO INDISPONÍVEL';}
  });
