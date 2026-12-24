@@ -269,9 +269,9 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(116,155,75,.11),transpare
   .p51-install-bar .p51-appmark{width:30px;height:30px}
   .p51-install-bar small{display:none}
   .p51-install-bar>button:not(.p51-install-close),.p51-install-bar>a{font-size:8px;padding:8px 7px}
-  .p51-help-button{right:10px;bottom:calc(66px + env(safe-area-inset-bottom));padding:10px 12px}
-  .p51-help-dialog{right:10px;bottom:calc(120px + env(safe-area-inset-bottom))}
-  #pulsoShareToggle{right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+  .p51-help-button{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:10px 12px}
+  .p51-help-dialog{right:10px;bottom:calc(66px + env(safe-area-inset-bottom))}
+  #pulsoShareToggle{right:10px;bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 @media(max-width:430px){
   .p51-install-bar{gap:6px}
