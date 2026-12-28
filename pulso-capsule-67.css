@@ -1,0 +1,83 @@
+/* PULSO 6.7 — SONIC IDENTITY / visual-only art direction */
+#pulsoCapsule{position:relative;isolation:isolate;padding-top:clamp(22px,4vw,48px);padding-bottom:clamp(24px,4vw,52px)}
+#pulsoCapsule:before{content:"";position:absolute;inset:0 2% auto;height:260px;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 18% 28%,rgba(203,255,128,.13),transparent 42%),radial-gradient(ellipse at 88% 5%,rgba(112,163,91,.13),transparent 38%);filter:blur(16px)}
+#pulsoCapsule .capsule-card{min-height:0!important;position:relative;overflow:hidden;padding:clamp(22px,4.4vw,58px)!important;border:1px solid rgba(212,255,155,.2)!important;border-radius:34px!important;background:linear-gradient(145deg,rgba(17,27,19,.98),rgba(5,10,7,.99) 54%,rgba(12,21,14,.98))!important;box-shadow:0 34px 100px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08)!important}
+#pulsoCapsule .capsule-card:before{inset:0!important;opacity:.22!important;background:linear-gradient(120deg,transparent 0 38%,rgba(212,255,155,.055) 38.1%,transparent 38.5%),repeating-linear-gradient(0deg,transparent 0 44px,rgba(213,255,155,.025) 45px)!important}
+#pulsoCapsule .capsule-card:after{width:min(46vw,560px)!important;right:-170px!important;top:-230px!important;border-color:rgba(215,255,151,.22)!important;box-shadow:0 0 0 28px rgba(199,237,131,.035),0 0 0 68px rgba(199,237,131,.025),0 0 110px rgba(185,237,80,.13)!important}
+#pulsoCapsule .capsule-header{position:relative;z-index:1;align-items:flex-end!important;gap:28px!important;padding:10px 0 32px!important;border-bottom:1px solid rgba(211,255,153,.17)!important}
+#pulsoCapsule .capsule-head-copy{max-width:660px!important}
+#pulsoCapsule .capsule-label{color:#d4ff91!important;font-size:9px!important;letter-spacing:.24em!important}
+#pulsoCapsuleHeading{max-width:700px;margin:19px 0 14px!important;font-size:clamp(38px,6.1vw,76px)!important;line-height:.9!important;letter-spacing:-.075em!important;text-wrap:balance}
+#pulsoCapsuleHeading em{color:#d4ff91!important;text-shadow:0 0 38px rgba(205,255,132,.2)!important}
+#pulsoCapsule .capsule-head-copy p{max-width:460px!important;color:#b5c3b1!important;font-size:13px!important;line-height:1.8!important}
+#pulsoCapsule .capsule-period-tabs{flex:0 0 auto;gap:3px!important;padding:5px!important;border:1px solid rgba(221,255,191,.13)!important;background:rgba(3,8,5,.72)!important;box-shadow:0 10px 35px rgba(0,0,0,.24)}
+#pulsoCapsule .capsule-period-tabs button{min-height:36px!important;padding:0 13px!important;border:1px solid transparent!important;background:transparent!important;color:#9eae9a!important;font-size:8px!important;letter-spacing:.1em!important}
+#pulsoCapsule .capsule-period-tabs button[aria-pressed=true]{border-color:rgba(213,255,135,.34)!important;background:linear-gradient(135deg,rgba(204,255,130,.2),rgba(204,255,130,.07))!important;color:#e4ffc0!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 22px rgba(199,237,131,.08)!important}
+#pulsoCapsule .capsule-daterow{position:relative;z-index:1;padding:20px 2px 16px!important;color:#e3eddd!important;font-size:10px!important}
+#pulsoCapsule .capsule-personal{color:#d0f58d!important}
+#pulsoCapsule .capsule-metrics{position:relative;z-index:1;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important;margin:0 0 22px!important}
+#pulsoCapsule .capsule-metrics>div{min-height:148px!important;padding:24px 26px!important;border:1px solid rgba(215,255,151,.19)!important;border-radius:23px!important;background:linear-gradient(125deg,rgba(205,255,135,.14),rgba(205,255,135,.045) 58%,rgba(255,255,255,.018))!important;box-shadow:inset 0 1px rgba(255,255,255,.055),0 16px 38px rgba(0,0,0,.16)!important}
+#pulsoCapsule .capsule-metrics>div:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(221,255,177,.65),transparent)}
+#pulsoCapsule .capsule-metrics>div:after{width:120px;height:120px;right:-34px;bottom:-55px;border-color:rgba(218,255,167,.19)!important;box-shadow:0 0 0 16px rgba(218,255,167,.035),0 0 0 34px rgba(218,255,167,.02)!important}
+#pulsoCapsule .capsule-metrics>div>span{color:#b5c9ad!important;font-size:9px!important;letter-spacing:.2em!important}
+#pulsoCapsule .capsule-metrics strong{position:relative;z-index:1;margin-top:17px!important;color:#f6ffef!important;font-size:clamp(38px,5vw,58px)!important;letter-spacing:-.065em!important}
+#pulsoCapsule .capsule-metrics strong small{font-size:11px!important;letter-spacing:0}
+#pulsoCapsule .capsule-columns{position:relative;z-index:1;gap:15px!important}
+#pulsoCapsule .capsule-columns>section{position:relative;overflow:hidden;padding:23px!important;border:1px solid rgba(213,255,153,.13)!important;border-radius:23px!important;background:linear-gradient(150deg,rgba(19,31,21,.94),rgba(8,14,10,.96))!important;box-shadow:inset 0 1px rgba(255,255,255,.045),0 18px 40px rgba(0,0,0,.16)!important}
+#pulsoCapsule .capsule-columns>section:first-child{background:radial-gradient(ellipse at 88% 0%,rgba(201,255,122,.13),transparent 48%),linear-gradient(145deg,rgba(31,49,29,.96),rgba(8,15,10,.97))!important;border-color:rgba(211,255,145,.27)!important}
+#pulsoCapsule .capsule-columns h3{margin-bottom:20px!important;color:#e5f3dd!important;font-size:10px!important;letter-spacing:.19em!important}
+#pulsoCapsule .capsule-columns h3:before{width:5px;height:16px;background:linear-gradient(#e5ffb0,#9bc85e)!important;box-shadow:0 0 16px rgba(207,255,131,.55)!important}
+#pulsoCapsuleArtists{gap:9px!important}
+#pulsoCapsuleArtists>button.capsule-artist-link{position:relative;min-height:78px!important;padding:13px 15px!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:17px!important;background:linear-gradient(110deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important;transition:transform .22s,border-color .22s,background .22s!important}
+#pulsoCapsuleArtists>button.capsule-artist-link:hover{transform:translateX(4px);border-color:rgba(214,255,148,.34)!important}
+#pulsoCapsuleArtists>button:first-child{border-color:rgba(218,255,150,.54)!important;background:linear-gradient(105deg,rgba(197,246,123,.22),rgba(41,67,37,.75) 54%,rgba(17,30,19,.94))!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 12px 28px rgba(0,0,0,.2)!important}
+#pulsoCapsuleArtists>button:first-child:after{top:9px!important;right:13px!important;padding:5px 8px;border:1px solid rgba(224,255,171,.24);border-radius:99px;background:rgba(7,14,8,.45);font-size:7px!important;letter-spacing:.16em!important}
+#pulsoCapsuleArtists .capsule-avatar{width:46px!important;height:46px!important;border:1px solid rgba(224,255,170,.72)!important;box-shadow:0 0 0 4px rgba(207,255,131,.08),0 0 24px rgba(207,255,131,.18)!important}
+#pulsoCapsuleArtists .capsule-artist-link .capsule-list-name{color:#f1f8ec!important;font-size:13px!important;font-weight:800!important}
+#pulsoCapsuleSets .capsule-list-item,#pulsoCapsuleTracks .capsule-list-item{min-height:68px!important;border-bottom-color:rgba(255,255,255,.07)!important}
+#pulsoCapsuleSets .capsule-list-item:hover,#pulsoCapsuleTracks .capsule-list-item:hover{background:rgba(213,255,153,.055)!important}
+#pulsoCapsuleSets .capsule-number,#pulsoCapsuleTracks .capsule-number{width:31px!important;height:31px!important;border-color:rgba(211,255,146,.25)!important;border-radius:11px!important;background:linear-gradient(145deg,rgba(211,255,146,.17),rgba(211,255,146,.035))!important;color:#d9ff9c!important}
+#pulsoCapsuleSets .capsule-list-name,#pulsoCapsuleTracks .capsule-list-name{color:#edf4e9!important;font-size:12px!important;line-height:1.55!important}
+#pulsoCapsuleSets .capsule-duration,#pulsoCapsuleTracks .capsule-duration{padding:6px 8px!important;border:1px solid rgba(211,255,146,.12);border-radius:999px;background:rgba(211,255,146,.07)!important;color:#d9f7a7!important}
+#pulsoCapsuleTracks .capsule-list-item{border:1px solid rgba(255,255,255,.075)!important;border-radius:13px!important;background:rgba(255,255,255,.025)!important}
+#pulsoCapsule .capsule-controls{position:relative;z-index:1;margin-top:25px!important;padding-top:24px!important;border-top:1px solid rgba(213,255,153,.16)!important}
+#pulsoCapsule .capsule-cta-row{gap:10px!important}
+#pulsoCapsule .capsule-cta-row button{min-height:48px!important;padding:0 18px!important;border-radius:14px!important;font-size:8px!important;letter-spacing:.1em!important}
+#pulsoCapsule .capsule-btn-primary{background:linear-gradient(115deg,#e1ffad,#b9ed72 55%,#9bc95c)!important;border:1px solid rgba(239,255,211,.78)!important;color:#14200e!important;box-shadow:0 9px 28px rgba(177,229,95,.19),inset 0 1px rgba(255,255,255,.5)!important}
+#pulsoCapsule .capsule-btn-secondary{border:1px solid rgba(212,255,148,.23)!important;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025))!important;color:#dcebd4!important}
+#pulsoCapsule .capsule-cta-row button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#pulsoCapsule .capsule-add-track{border-color:rgba(212,255,148,.16)!important;border-radius:15px!important;background:rgba(255,255,255,.025)!important}
+#pulsoCapsule .capsule-add-track summary{color:#d8edc7!important}
+#pulsoCapsule .capsule-share-hint{padding:15px 18px!important;border-left:2px solid #d4ff91!important;border-radius:0 13px 13px 0!important;background:linear-gradient(90deg,rgba(211,255,146,.09),transparent)!important;color:#a9b9a4!important}
+#pulsoCapsule .capsule-note{color:#d4f39b!important}
+#pulsoCapsule .capsule-disclaimer{max-width:900px;color:#81927e!important}
+@media(max-width:760px){
+ #pulsoCapsule{padding-top:18px;padding-bottom:28px}
+ #pulsoCapsule .capsule-card{padding:22px 17px!important;border-radius:24px!important}
+ #pulsoCapsule .capsule-card:after{width:300px!important;right:-190px!important;top:-125px!important}
+ #pulsoCapsule .capsule-header{align-items:flex-start!important;gap:20px!important;padding-bottom:23px!important}
+ #pulsoCapsuleHeading{font-size:clamp(38px,11vw,54px)!important}
+ #pulsoCapsule .capsule-period-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important}
+ #pulsoCapsule .capsule-period-tabs button{padding:0 5px!important;font-size:7px!important}
+ #pulsoCapsule .capsule-daterow{gap:8px!important;font-size:9px!important}
+ #pulsoCapsule .capsule-metrics{gap:9px!important;margin-bottom:15px!important}
+ #pulsoCapsule .capsule-metrics>div{min-height:112px!important;padding:16px 13px!important;border-radius:17px!important}
+ #pulsoCapsule .capsule-metrics>div>span{font-size:7px!important;letter-spacing:.13em!important}
+ #pulsoCapsule .capsule-metrics strong{margin-top:13px!important;font-size:clamp(29px,8vw,38px)!important}
+ #pulsoCapsule .capsule-columns{gap:11px!important}
+ #pulsoCapsule .capsule-columns>section{padding:17px 14px!important;border-radius:18px!important}
+ #pulsoCapsuleArtists>button.capsule-artist-link{min-height:68px!important;padding:11px!important}
+ #pulsoCapsuleArtists .capsule-avatar{width:40px!important;height:40px!important}
+ #pulsoCapsule .capsule-cta-row{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ #pulsoCapsule .capsule-cta-row button{min-height:45px!important;padding:0 7px!important;font-size:7px!important}
+}
+@media(max-width:390px){
+ #pulsoCapsule .capsule-card{padding:19px 13px!important}
+ #pulsoCapsule .capsule-metrics>div{padding:14px 10px!important}
+ #pulsoCapsule .capsule-metrics strong{font-size:27px!important}
+ #pulsoCapsule .capsule-cta-row{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #pulsoCapsule .capsule-cta-row button,#pulsoCapsuleArtists>button.capsule-artist-link{transition:none!important}
+ #pulsoCapsule .capsule-cta-row button:hover,#pulsoCapsuleArtists>button.capsule-artist-link:hover{transform:none}
+}
